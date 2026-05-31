@@ -1,0 +1,131 @@
+{
+  "experiments": {
+    "battleships_2x2_depth_limit": {
+      "description": "2x2 Battleships with one 1x1 ship against an opponent that shoots the upper-left corner last; reported win rates at different depth limits from Table 1.",
+      "weight": 0.4,
+      "primary_metric": "winrate_depth1",
+      "metrics": {
+        "winrate_depth1": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "winrate_depth2": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "winrate_depth3": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "winrate_depth4": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        }
+      },
+      "results": {
+        "cdbr": {
+          "type": "baseline",
+          "winrate_depth1": 0.25,
+          "winrate_depth2": 0.25,
+          "winrate_depth3": 1.0,
+          "winrate_depth4": 1.0
+        },
+        "abd_p1": {
+          "type": "proposed",
+          "winrate_depth1": 1.0,
+          "winrate_depth2": 1.0,
+          "winrate_depth3": 1.0,
+          "winrate_depth4": 1.0
+        }
+      }
+    },
+    "leduc_fixed_opponents": {
+      "description": "Leduc Hold'em gains against four structured fixed opponents and randomly generated opponents from Table 2.",
+      "weight": 0.4,
+      "primary_metric": "gain_s1",
+      "metrics": {
+        "gain_s1": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "gain_s2": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "gain_s3": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "gain_s4": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "gain_random_mean": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "random_ci95": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
+      },
+      "results": {
+        "cdbr": {
+          "type": "baseline",
+          "gain_s1": 1.0,
+          "gain_s2": 5.0,
+          "gain_s3": 1.0,
+          "gain_s4": 3.0,
+          "gain_random_mean": 2.475,
+          "random_ci95": 0.016
+        },
+        "abd_p1": {
+          "type": "proposed",
+          "gain_s1": 2.3,
+          "gain_s2": 5.0,
+          "gain_s3": 4.2,
+          "gain_s4": 5.0,
+          "gain_random_mean": 2.536,
+          "random_ci95": 0.015
+        }
+      }
+    },
+    "battleships_5x5_sampling": {
+      "description": "5x5 Battleships recovery reliability under noisy top-left targeting, reported as the fraction of trials that recovered the best response for different sample counts from Table 3.",
+      "weight": 0.2,
+      "primary_metric": "correct_samples_1",
+      "metrics": {
+        "correct_samples_1": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "correct_samples_2": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "correct_samples_3": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "correct_samples_4": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "correct_samples_5": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        }
+      },
+      "results": {
+        "abd_p1": {
+          "type": "proposed",
+          "correct_samples_1": 0.83,
+          "correct_samples_2": 0.88,
+          "correct_samples_3": 0.95,
+          "correct_samples_4": 0.98,
+          "correct_samples_5": 1.0
+        }
+      }
+    }
+  }
+}
