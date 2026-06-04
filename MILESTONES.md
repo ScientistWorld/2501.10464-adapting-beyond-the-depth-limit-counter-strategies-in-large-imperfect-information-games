@@ -14,3 +14,8 @@
 
 ### [2026-06-04 00:00] - core_claim
 - Reproduced the Table 1 failure mode: CDBR scores 0.25 at shallow depths 1-2, while ABD scores 1.00 at all depths by using fixed-opponent continuation values beyond the depth limit.
+
+### [2026-06-04 02:05] - core_claim
+- Audited the inherited workspace after milestone reset.
+- Confirmed `method/` implements the paper's actual ABD p=1 computation for the 2x2 Battleships core experiment rather than a learned surrogate.
+- Reran `python validate.py --compare`; scoring and import-separation checks pass.

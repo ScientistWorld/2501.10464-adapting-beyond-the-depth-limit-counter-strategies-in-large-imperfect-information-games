@@ -21,6 +21,8 @@ Higher milestones would require implementing the robust p-sweep in Figure 5, Led
 
 No external datasets or model weights are needed. The current experiment is small enough to run as a CPU job.
 
+Audit note: the broader Leduc and 5x5 Battleships paper results are not implemented. The Figure 5 p-sweep is qualitative in the converted paper and the plotted numeric coordinates are not reliable enough to add as reference targets without risking fabricated scoring. The current milestone therefore remains `core_claim`.
+
 ## Deviations from Paper
 
 The reproduced core experiment uses the same 2x2 Battleships setting, fixed opponent, four-strategy portfolio, exact continuation values, and p=1 ABD special case described in the paper. Broader Leduc and 5x5 Battleships experiments are documented in `scoring/reference.json` but are not claimed as reproduced in `scoring/scores.json`.
