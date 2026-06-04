@@ -18,4 +18,7 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
-python baseline/cdbr_battleships.py --depths 1 2 3 4 --output outputs/cdbr_battleships_2x2.json
+python baseline/cdbr_battleships.py \
+  --depths 1 2 3 4 \
+  --output outputs/cdbr_battleships_2x2.json \
+  --tradeoff-output outputs/cdbr_battleships_tradeoff.json

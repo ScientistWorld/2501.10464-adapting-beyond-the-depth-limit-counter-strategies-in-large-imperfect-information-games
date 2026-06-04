@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""ABD reproduction for the paper's 2x2 Battleships experiment.
+"""ABD reproduction for the paper's 2x2 Battleships experiments.
 
-This implements the p=1 special case described in Section 5.3: because the
-opponent is fixed both before and beyond the depth limit, ABD evaluates
-opponent-specific matrix-valued leaves once and selects a best response by
-backward induction.  The portfolio contains the four pure ship placements.
+This implements the paper's matrix-valued depth-limited construction on the
+small Battleships game.  For each root ship placement, the method expands the
+fixed opponent's lookahead tree for the requested number of future shots.  At
+the depth limit, it replaces the remaining game by portfolio payoff matrices
+over the four continuation strategies that avoid one cell and shoot uniformly
+otherwise.  The p=1 special case is then solved by backward induction, as
+described in Section 5.3.
 """
 
 from __future__ import annotations
@@ -15,53 +18,108 @@ from pathlib import Path
 
 from data.battleships_2x2 import (
     CELLS,
-    DepthResult,
+    MatrixValuedState,
+    build_matrix_state,
     cell_name,
     exploitability,
     expected_fixed_winrate,
-    fixed_opponent_shot_orders,
+    fixed_opponent_strategy,
     gain_against_fixed,
+    matrix_fixed_value,
+    next_shot_distribution,
     pure_strategy,
     rational_winrate,
+    serialise_matrix_state,
     serialise_strategy,
-    solve_restricted_response,
-    win_against_orders,
+    shooting_portfolio,
+    solve_small_lp,
 )
 
 
-def solve_abd(depth: int) -> DepthResult:
-    """Solve the ABD matrix-valued depth-limited game for p=1.
+def evaluate_fixed_branch(
+    placement: tuple[int, int],
+    depth_remaining: int,
+    shot_prefix: tuple[tuple[int, int], ...],
+    leaves: list[MatrixValuedState],
+) -> float:
+    """Backward-induction value in the fixed-opponent branch."""
 
-    The root action is player 1's ship placement.  At the depth limit, ABD uses
-    values computed under each portfolio placement against the fixed opponent
-    model, instead of replacing the future with rational/opponent-agnostic play.
-    """
-    # In this p=1 toy game, the fixed-model leaf values are available at every depth.
-    orders = fixed_opponent_shot_orders()
-    leaf_values = {cell_name(cell): win_against_orders(cell, orders) for cell in CELLS}
-    best_value = max(leaf_values.values())
-    best_cells = [cell for cell in CELLS if leaf_values[cell_name(cell)] == best_value]
-    chosen = min(best_cells)
+    if placement in shot_prefix:
+        return 0.0
+    if depth_remaining == 0 or len(shot_prefix) == len(CELLS):
+        state = build_matrix_state(placement, shot_prefix, (fixed_opponent_strategy(),))
+        leaves.append(state)
+        return matrix_fixed_value(state)
+
+    value = 0.0
+    for shot, probability in next_shot_distribution(fixed_opponent_strategy(), shot_prefix).items():
+        value += probability * evaluate_fixed_branch(
+            placement,
+            depth_remaining - 1,
+            shot_prefix + (shot,),
+            leaves,
+        )
+    return value
+
+
+def solve_abd(depth: int) -> dict[str, object]:
+    """Solve the ABD matrix-valued depth-limited game for p=1."""
+
+    placement_values: dict[tuple[int, int], float] = {}
+    matrix_states: list[MatrixValuedState] = []
+    # The paper counts depth as future opponent moves in the subgame.  At depth
+    # one, the root placement has been selected and no opponent shot has yet
+    # been observed, so the continuation is represented by matrix-valued leaves.
+    depth_remaining = max(0, depth - 1)
+    for placement in CELLS:
+        leaves_for_placement: list[MatrixValuedState] = []
+        placement_values[placement] = evaluate_fixed_branch(
+            placement,
+            depth_remaining,
+            (),
+            leaves_for_placement,
+        )
+        matrix_states.extend(leaves_for_placement)
+
+    best_value = max(placement_values.values())
+    chosen = min(cell for cell, value in placement_values.items() if value == best_value)
     strategy = pure_strategy(chosen)
-    return DepthResult(
-        depth=depth,
-        action_probabilities=serialise_strategy(strategy),
-        winrate=expected_fixed_winrate(strategy),
-        leaf_values=leaf_values,
-    )
+    return {
+        "depth": depth,
+        "action_probabilities": serialise_strategy(strategy),
+        "winrate": expected_fixed_winrate(strategy),
+        "leaf_values": {cell_name(cell): value for cell, value in placement_values.items()},
+        "matrix_valued_states": [serialise_matrix_state(state) for state in matrix_states],
+    }
+
+
+def robust_matrix_strategy(p: float, depth: int = 2) -> dict[tuple[int, int], float]:
+    """Solve the ABD/RNR p-sweep from the depth-limited matrix game."""
+
+    fixed_values = {}
+    for placement in CELLS:
+        fixed_values[placement] = evaluate_fixed_branch(
+            placement,
+            max(0, depth - 1),
+            (),
+            [],
+        )
+
+    rational_columns = shooting_portfolio()
+    rational_matrix: dict[tuple[int, int], dict[str, float]] = {}
+    for placement in CELLS:
+        state = build_matrix_state(placement, (), rational_columns)
+        rational_matrix[placement] = {
+            column: state.payoff_matrix[0][column_index]
+            for column_index, column in enumerate(state.column_strategies)
+        }
+    return solve_small_lp(fixed_values, rational_matrix, p)
 
 
 def solve_abd_tradeoff(p_values: list[float]) -> dict[str, dict[str, object]]:
-    """Solve the exact robust ABD/RNR trade-off for the 2x2 game.
-
-    With the search rooted at the initial placement decision, the matrix-valued
-    continuation in ABD is an exact restricted-response game: P1 maximizes the
-    mixture of payoff against the fixed opponent and payoff against a rational
-    best responder.  `solve_restricted_response` returns that exact solution.
-    """
     results: dict[str, dict[str, object]] = {}
     for p in p_values:
-        strategy = solve_restricted_response(p)
+        strategy = robust_matrix_strategy(p)
         results[f"{p:.2f}"] = {
             "p": p,
             "action_probabilities": serialise_strategy(strategy),
@@ -81,15 +139,7 @@ def main() -> None:
     parser.add_argument("--tradeoff-output", type=Path, default=Path("outputs/abd_battleships_tradeoff.json"))
     args = parser.parse_args()
 
-    results = {}
-    for depth in args.depths:
-        result = solve_abd(depth)
-        results[str(depth)] = {
-            "depth": depth,
-            "action_probabilities": result.action_probabilities,
-            "winrate": result.winrate,
-            "leaf_values": result.leaf_values,
-        }
+    results = {str(depth): solve_abd(depth) for depth in args.depths}
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
