@@ -16,5 +16,9 @@
 - Added the 2x2 Battleships p-sweep setting corresponding to the Figure 5 trade-off claim.
 - Scored both gain against the fixed opponent and exploitability against a rational opponent for ABD and the CDBR-style baseline.
 
+### [2026-06-04 02:48] - core_claim_plus
+- CPU container job `eab12e2a-173` passed with exit code 0.
+- Verified both reproduced experiments through `scripts/run.sh` and `python validate.py --compare`.
+
 ## Stop Justification
 - Current package reaches `core_claim_plus`; broader Leduc Hold'em and 5x5 Battleships experiments are not implemented.

@@ -17,7 +17,7 @@ The workspace also implements the 2x2 robust-adaptation p-sweep corresponding to
 | 2x2 Battleships p=1 trade-off | CDBR | gain 0.00, exploitability 0.00 | gain 0.00, exploitability 0.00 |
 | 2x2 Battleships p=1 trade-off | ABD | gain 0.75, exploitability 0.25 | gain 0.75, exploitability 0.25 |
 
-Compute job `91ab0b7a-ab3` verified the Table 1 reproduction inside the container with exit code 0. A new CPU test job should be run to verify the added p-sweep in the container.
+Compute job `91ab0b7a-ab3` verified the Table 1 reproduction inside the container with exit code 0. Compute job `eab12e2a-173` verified the expanded Table 1 plus p-sweep reproduction inside the container with exit code 0.
 
 ## Remaining
 
