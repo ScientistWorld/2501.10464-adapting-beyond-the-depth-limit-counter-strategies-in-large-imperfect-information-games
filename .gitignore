@@ -203,6 +203,8 @@ __pycache__/
 *.o
 *.a
 *.pyd
+core
+core.*
 CMakeCache.txt
 CMakeFiles/
 cmake-build-*/

@@ -16,4 +16,4 @@
 
 set -e
 
-# uv pip install --system <packages>
+echo "No extra Python packages are required."

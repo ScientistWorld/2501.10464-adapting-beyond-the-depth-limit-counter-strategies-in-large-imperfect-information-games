@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "battleships_2x2_depth_limit": {
+      "results": {
+        "abd_p1": {
+          "winrate_depth1": 1.0,
+          "winrate_depth2": 1.0,
+          "winrate_depth3": 1.0,
+          "winrate_depth4": 1.0
+        },
+        "cdbr": {
+          "winrate_depth1": 0.25,
+          "winrate_depth2": 0.25,
+          "winrate_depth3": 1.0,
+          "winrate_depth4": 1.0
+        }
+      }
+    }
+  }
+}

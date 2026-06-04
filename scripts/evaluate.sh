@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -gt 0 ]; then
+  artifacts=("$@")
+else
+  artifacts=(outputs/cdbr_battleships_2x2.json outputs/abd_battleships_2x2.json)
+fi
+
+python eval/evaluate_battleships.py --artifacts "${artifacts[@]}" --output scoring/scores.json

@@ -10,5 +10,4 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/abd_battleships.py --depths 1 2 3 4 --output outputs/abd_battleships_2x2.json

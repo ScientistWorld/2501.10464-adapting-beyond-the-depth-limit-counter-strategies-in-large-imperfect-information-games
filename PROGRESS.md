@@ -2,36 +2,25 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The workspace implements the paper's 2x2 Battleships experiment from Table 1. The method code uses ABD's p=1 special case from Section 5.3: the fixed opponent is used beyond the depth limit, opponent-specific portfolio leaf values are computed, and the best placement is selected by backward induction. A CDBR-style baseline uses opponent-agnostic rational continuation until the depth is large enough to expose the delayed shot.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+`python validate.py --compare` compares the reproduced scores to the paper:
+
+| Experiment | Method | Paper | Reproduced |
+| --- | --- | --- | --- |
+| 2x2 Battleships depths 1-4 | CDBR | 0.25, 0.25, 1.00, 1.00 | 0.25, 0.25, 1.00, 1.00 |
+| 2x2 Battleships depths 1-4 | ABD p=1 | 1.00, 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00, 1.00 |
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Higher milestones would require implementing the robust p-sweep in Figure 5, Leduc Hold'em experiments from Figure 6/Table 2, or the sampled 5x5 Battleships experiment from Table 3. The current environment targets the minimum core claim only.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+No external datasets or model weights are needed. The current experiment is small enough to run as a CPU job.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The reproduced core experiment uses the same 2x2 Battleships setting, fixed opponent, four-strategy portfolio, exact continuation values, and p=1 ABD special case described in the paper. Broader Leduc and 5x5 Battleships experiments are documented in `scoring/reference.json` but are not claimed as reproduced in `scoring/scores.json`.

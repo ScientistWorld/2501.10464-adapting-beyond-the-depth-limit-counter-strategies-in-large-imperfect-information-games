@@ -17,4 +17,4 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/cdbr_battleships.py --depths 1 2 3 4 --output outputs/cdbr_battleships_2x2.json

@@ -1,8 +1,16 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `none`.
+### [2026-06-04 00:00] - none
+- Read the paper summary and identified ABD as a depth-limited robust-adaptation method using matrix-valued continuation states.
+- Selected the paper's 2x2 Battleships Table 1 experiment as the minimum core-claim reproduction.
+
+### [2026-06-04 00:00] - method_runs
+- Implemented the 2x2 Battleships game, fixed opponent model, ABD p=1 special case, and CDBR-style baseline.
+- Added scripts that run both methods and write artifacts for evaluator-based scoring.
+
+### [2026-06-04 00:00] - core_claim
+- Reproduced the Table 1 failure mode: CDBR scores 0.25 at shallow depths 1-2, while ABD scores 1.00 at all depths by using fixed-opponent continuation values beyond the depth limit.
