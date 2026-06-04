@@ -17,7 +17,7 @@ The workspace also implements the 2x2 robust-adaptation p-sweep corresponding to
 | 2x2 Battleships p=1 trade-off | CDBR | gain 0.00, exploitability 0.00 | gain 0.00, exploitability 0.00 |
 | 2x2 Battleships p=1 trade-off | ABD | gain 0.75, exploitability 0.25 | gain 0.75, exploitability 0.25 |
 
-Compute job `91ab0b7a-ab3` verified the Table 1 reproduction inside the container with exit code 0. Compute job `eab12e2a-173` verified the expanded Table 1 plus p-sweep reproduction inside the container with exit code 0. A local rerun of `bash scripts/reproduce.sh && python validate.py --compare` also passes with the current scripts.
+Compute job `91ab0b7a-ab3` verified the Table 1 reproduction inside the container with exit code 0. Compute job `eab12e2a-173` verified the expanded Table 1 plus p-sweep reproduction inside the container with exit code 0. CPU container job `d8b56e71-c2c` reran the corrected explicit matrix-valued ABD implementation with `scripts/reproduce.sh` and `python validate.py --compare`; it passed with exit code 0, reproduced both implemented experiment groups, and reported all structural checks OK.
 
 ## Remaining
 
@@ -35,7 +35,7 @@ Job `18987009-101` failed before running the experiment because the compute cont
 
 Retry job `91ab0b7a-ab3` passed with the fixed scripts.
 
-Continuation audit: the current method, baseline, and evaluator were re-read. The method code contains the ABD matrix-valued depth-limited leaf construction and robust p-sweep LP; the evaluator reads JSON artifacts only and does not import from `method/`. A fresh local run of `python -m py_compile data/battleships_2x2.py method/abd_battleships.py baseline/cdbr_battleships.py eval/evaluate_battleships.py && bash scripts/reproduce.sh && python validate.py --compare` passed, restoring confidence in the `core_claim_plus` milestone.
+Continuation audit: the current method, baseline, and evaluator were re-read. The method code contains the ABD matrix-valued depth-limited leaf construction and robust p-sweep LP; the evaluator reads JSON artifacts only and does not import from `method/`. A fresh local run of `python -m py_compile data/battleships_2x2.py method/abd_battleships.py baseline/cdbr_battleships.py eval/evaluate_battleships.py && bash scripts/reproduce.sh && python validate.py --compare` passed, and job `d8b56e71-c2c` confirmed the same result inside the compute container.
 
 ## Deviations from Paper
 

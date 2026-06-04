@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Continuation audit CPU test for corrected 2x2 Battleships ABD implementation; runs reproduce.sh and validate.py --compare in the container."
+notes: "Corrected 2x2 Battleships ABD reproduction audited and verified in CPU container job d8b56e71-c2c; package is complete at core_claim_plus."

@@ -12,6 +12,10 @@
 - Added the 2x2 robust-adaptation p-sweep from Figure 5 with gain and exploitability metrics.
 - Verified the expanded reproduction in compute job `eab12e2a-173` and locally with `python validate.py --compare`.
 
-### [2026-06-04 02:55] - core_claim_plus
+### [2026-06-04 02:35] - core_claim_plus
 - Replaced the earlier closed-form ABD shortcut with explicit matrix-valued depth-limit leaves over the paper's four avoid-cell continuation strategies.
 - Local `bash scripts/reproduce.sh && python validate.py --compare` passes; submitting a CPU test job to verify the corrected implementation inside the container.
+
+### [2026-06-04 02:37] - core_claim_plus
+- CPU container job `d8b56e71-c2c` passed with exit code 0.
+- The job reran `scripts/reproduce.sh` and `python validate.py --compare`; reproduced 2x2 Battleships depth-limit and p-sweep scores match the packaged reference entries, and all structural validation checks passed.
