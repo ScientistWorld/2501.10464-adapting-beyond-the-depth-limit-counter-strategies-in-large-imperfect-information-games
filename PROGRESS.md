@@ -35,6 +35,8 @@ Job `18987009-101` failed before running the experiment because the compute cont
 
 Retry job `91ab0b7a-ab3` passed with the fixed scripts.
 
+Continuation audit: the current method, baseline, and evaluator were re-read. The method code contains the ABD matrix-valued depth-limited leaf construction and robust p-sweep LP; the evaluator reads JSON artifacts only and does not import from `method/`. A fresh local run of `python -m py_compile data/battleships_2x2.py method/abd_battleships.py baseline/cdbr_battleships.py eval/evaluate_battleships.py && bash scripts/reproduce.sh && python validate.py --compare` passed, restoring confidence in the `core_claim_plus` milestone.
+
 ## Deviations from Paper
 
 The reproduced 2x2 experiments use the same Battleships setting, fixed opponent, four-strategy portfolio, exact continuation values, and ABD special cases described in the paper. Broader Leduc and 5x5 Battleships experiments are documented in `scoring/reference.json` but are not claimed as reproduced in `scoring/scores.json`.
