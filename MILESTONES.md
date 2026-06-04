@@ -23,3 +23,7 @@
 ### [2026-06-04 02:08] - core_claim
 - Investigated failed CPU smoke job `18987009-101`; the compute container could not import workspace-local `data` from scripts invoked by file path.
 - Added explicit `PYTHONPATH=/home/user` setup to all runtime scripts and verified `env -i PATH="$PATH" HOME=/home/user bash /home/user/scripts/run.sh` passes.
+
+### [2026-06-04 02:10] - core_claim
+- Compute job `91ab0b7a-ab3` completed successfully in the container.
+- The job reran `scripts/run.sh`, reproduced CDBR and ABD Table 1 scores, and passed `python validate.py --compare`.
