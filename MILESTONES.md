@@ -19,3 +19,7 @@
 - Audited the inherited workspace after milestone reset.
 - Confirmed `method/` implements the paper's actual ABD p=1 computation for the 2x2 Battleships core experiment rather than a learned surrogate.
 - Reran `python validate.py --compare`; scoring and import-separation checks pass.
+
+### [2026-06-04 02:08] - core_claim
+- Investigated failed CPU smoke job `18987009-101`; the compute container could not import workspace-local `data` from scripts invoked by file path.
+- Added explicit `PYTHONPATH=/home/user` setup to all runtime scripts and verified `env -i PATH="$PATH" HOME=/home/user bash /home/user/scripts/run.sh` passes.

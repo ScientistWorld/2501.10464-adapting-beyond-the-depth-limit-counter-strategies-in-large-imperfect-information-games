@@ -23,6 +23,8 @@ No external datasets or model weights are needed. The current experiment is smal
 
 Audit note: the broader Leduc and 5x5 Battleships paper results are not implemented. The Figure 5 p-sweep is qualitative in the converted paper and the plotted numeric coordinates are not reliable enough to add as reference targets without risking fabricated scoring. The current milestone therefore remains `core_claim`.
 
+Job `18987009-101` failed before running the experiment because the compute container's clean environment did not include `/home/user` on `PYTHONPATH`, so `baseline/cdbr_battleships.py` could not import `data.battleships_2x2`. Runtime scripts now export `PYTHONPATH=/home/user` before invoking Python, and the same command passes under `env -i`.
+
 ## Deviations from Paper
 
 The reproduced core experiment uses the same 2x2 Battleships setting, fixed opponent, four-strategy portfolio, exact continuation values, and p=1 ABD special case described in the paper. Broader Leduc and 5x5 Battleships experiments are documented in `scoring/reference.json` but are not claimed as reproduced in `scoring/scores.json`.

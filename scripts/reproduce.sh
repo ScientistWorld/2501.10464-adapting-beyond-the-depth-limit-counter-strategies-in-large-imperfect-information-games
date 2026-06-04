@@ -17,6 +17,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
 bash scripts/baseline.sh
 bash scripts/method.sh

@@ -9,5 +9,6 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
 python method/abd_battleships.py --depths 1 2 3 4 --output outputs/abd_battleships_2x2.json
