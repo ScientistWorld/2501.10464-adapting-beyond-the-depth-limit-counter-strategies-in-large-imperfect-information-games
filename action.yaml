@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: added artifact policy-consistency checks, strengthened visible tradeoff split, completed metric descriptions. Notes: split currently covers artifact-backed 2x2 Battleships only; see DESIGN_NOTES.md."

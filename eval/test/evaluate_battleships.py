@@ -25,6 +25,34 @@ TRADEOFF_FIELDS = {
     "rational_winrate": "rational_winrate",
 }
 
+CELLS = ("r0c0", "r0c1", "r1c0", "r1c1")
+GAME_VALUE = 0.25
+
+
+def normalised_policy(result: dict, path: Path) -> dict[str, float]:
+    raw_policy = result.get("action_probabilities")
+    if not isinstance(raw_policy, dict):
+        raise KeyError(f"{path} is missing action_probabilities required for consistency checks")
+    policy = {cell: float(raw_policy.get(cell, 0.0)) for cell in CELLS}
+    total = sum(policy.values())
+    if abs(total - 1.0) > 1e-6:
+        raise ValueError(f"{path} has action probabilities that sum to {total}, not 1.0")
+    if any(prob < -1e-9 for prob in policy.values()):
+        raise ValueError(f"{path} has negative action probabilities")
+    return policy
+
+
+def fixed_winrate_from_policy(policy: dict[str, float]) -> float:
+    return policy["r0c0"]
+
+
+def rational_winrate_from_policy(policy: dict[str, float]) -> float:
+    return min(policy.values())
+
+
+def consistency_score(reported: float, recomputed: float) -> float:
+    return max(0.0, 1.0 - abs(reported - recomputed))
+
 
 def discover_artifacts(artifact_dir: Path) -> list[Path]:
     if not artifact_dir.exists():
@@ -60,7 +88,15 @@ def load_depth_artifact(data: dict, path: Path) -> dict[str, float]:
     for depth, metric_name in DEPTH_SLICE_METRICS.items():
         if depth not in results:
             raise KeyError(f"{path} is missing depth {depth} required by the test split")
-        metrics[metric_name] = float(results[depth]["winrate"])
+        result = results[depth]
+        winrate = float(result["winrate"])
+        metrics[metric_name] = winrate
+        tier = "shallow" if metric_name.endswith("shallow") else "deep"
+        policy = normalised_policy(result, path)
+        metrics[f"slice_policy_consistency_{tier}"] = consistency_score(
+            winrate,
+            fixed_winrate_from_policy(policy),
+        )
     return metrics
 
 
@@ -73,6 +109,18 @@ def load_tradeoff_artifact(data: dict, path: Path) -> dict[str, float]:
         result = results[p_key]
         for source_field, metric_stem in TRADEOFF_FIELDS.items():
             metrics[f"slice_{metric_stem}_{tier}"] = float(result[source_field])
+        policy = normalised_policy(result, path)
+        recomputed = {
+            "gain": fixed_winrate_from_policy(policy) - GAME_VALUE,
+            "exploitability": GAME_VALUE - rational_winrate_from_policy(policy),
+            "fixed_winrate": fixed_winrate_from_policy(policy),
+            "rational_winrate": rational_winrate_from_policy(policy),
+        }
+        errors = [
+            abs(float(result[source_field]) - recomputed[source_field])
+            for source_field in TRADEOFF_FIELDS
+        ]
+        metrics[f"slice_tradeoff_consistency_{tier}"] = max(0.0, 1.0 - sum(errors) / len(errors))
     return metrics
 
 

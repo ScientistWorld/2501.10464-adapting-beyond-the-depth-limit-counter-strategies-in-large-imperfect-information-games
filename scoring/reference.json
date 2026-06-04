@@ -7,19 +7,23 @@
       "metrics": {
         "winrate_depth1": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Win rate against the fixed opponent at depth limit 1."
         },
         "winrate_depth2": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Win rate against the fixed opponent at depth limit 2."
         },
         "winrate_depth3": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Win rate against the fixed opponent at depth limit 3."
         },
         "winrate_depth4": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Win rate against the fixed opponent at depth limit 4."
         },
         "slice_winrate_shallow": {
           "higher_is_better": true,
@@ -30,6 +34,16 @@
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Train/test deeper-depth win rate on adjacent held-out depth probes; checks that improvements persist after more lookahead."
+        },
+        "slice_policy_consistency_shallow": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Agreement between the reported shallow-depth win rate and the win rate recomputed from the serialized policy."
+        },
+        "slice_policy_consistency_deep": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Agreement between the reported deep-depth win rate and the win rate recomputed from the serialized policy."
         }
       },
       "results": {
@@ -56,83 +70,103 @@
       "metrics": {
         "gain_p0_00": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.00."
         },
         "exploitability_p0_00": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.00."
         },
         "fixed_winrate_p0_00": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.00."
         },
         "rational_winrate_p0_00": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.00."
         },
         "gain_p0_10": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.10."
         },
         "exploitability_p0_10": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.10."
         },
         "fixed_winrate_p0_10": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.10."
         },
         "rational_winrate_p0_10": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.10."
         },
         "gain_p0_25": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.25."
         },
         "exploitability_p0_25": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.25."
         },
         "fixed_winrate_p0_25": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.25."
         },
         "rational_winrate_p0_25": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.25."
         },
         "gain_p0_50": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.50."
         },
         "exploitability_p0_50": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.50."
         },
         "fixed_winrate_p0_50": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.50."
         },
         "rational_winrate_p0_50": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.50."
         },
         "gain_p1_00": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Gain over the uniform game value at p=1.00."
         },
         "exploitability_p1_00": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Exploitability against rational play at p=1.00."
         },
         "fixed_winrate_p1_00": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Win rate against the fixed opponent at p=1.00."
         },
         "rational_winrate_p1_00": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Win rate retained against rational play at p=1.00."
         },
         "slice_gain_low_p": {
           "higher_is_better": true,
@@ -154,6 +188,11 @@
           "coefficient": 0.1,
           "description": "Win rate against rational play at the low mixture point, preserving the paper's safety constraint."
         },
+        "slice_tradeoff_consistency_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Agreement between reported low-p trade-off metrics and values recomputed from the serialized policy."
+        },
         "slice_gain_high_p": {
           "higher_is_better": true,
           "coefficient": 0.8,
@@ -173,6 +212,11 @@
           "higher_is_better": true,
           "coefficient": 0.15,
           "description": "Win rate against rational play at the high mixture point, measuring whether adaptation preserves safety."
+        },
+        "slice_tradeoff_consistency_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Agreement between reported high-p trade-off metrics and values recomputed from the serialized policy."
         }
       },
       "results": {
@@ -231,27 +275,33 @@
       "metrics": {
         "gain_s1": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Payoff gain against structured fixed opponent S1."
         },
         "gain_s2": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Payoff gain against structured fixed opponent S2."
         },
         "gain_s3": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Payoff gain against structured fixed opponent S3."
         },
         "gain_s4": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Payoff gain against structured fixed opponent S4."
         },
         "gain_random_mean": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean payoff gain across randomly generated fixed opponents."
         },
         "random_ci95": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Ninety-five percent confidence interval width for random-opponent gains."
         }
       },
       "results": {
@@ -282,23 +332,28 @@
       "metrics": {
         "correct_samples_1": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of trials that recover the best response with one sample."
         },
         "correct_samples_2": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "Fraction of trials that recover the best response with two samples."
         },
         "correct_samples_3": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Fraction of trials that recover the best response with three samples."
         },
         "correct_samples_4": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Fraction of trials that recover the best response with four samples."
         },
         "correct_samples_5": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Fraction of trials that recover the best response with five samples."
         }
       },
       "results": {
