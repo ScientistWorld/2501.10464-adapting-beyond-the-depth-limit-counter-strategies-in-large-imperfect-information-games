@@ -20,6 +20,16 @@
         "winrate_depth4": {
           "higher_is_better": true,
           "coefficient": 0.2
+        },
+        "slice_winrate_shallow": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Train/test shallow-depth win rate on adjacent held-out depth probes; rewards policies that generalize beyond one visible depth limit."
+        },
+        "slice_winrate_deep": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Train/test deeper-depth win rate on adjacent held-out depth probes; checks that improvements persist after more lookahead."
         }
       },
       "results": {
@@ -123,6 +133,46 @@
         "rational_winrate_p1_00": {
           "higher_is_better": true,
           "coefficient": 0.2
+        },
+        "slice_gain_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Gain over game value at the low fixed-opponent mixture point for the active train/test slice."
+        },
+        "slice_exploitability_low_p": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Exploitability at the low fixed-opponent mixture point, keeping low-p gains from hiding unsafe behavior."
+        },
+        "slice_fixed_winrate_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Win rate against the fixed opponent at the low mixture point for the active train/test slice."
+        },
+        "slice_rational_winrate_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate against rational play at the low mixture point, preserving the paper's safety constraint."
+        },
+        "slice_gain_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Gain over game value at the high fixed-opponent mixture point for the active train/test slice."
+        },
+        "slice_exploitability_high_p": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Exploitability at the high fixed-opponent mixture point, penalizing methods that win only by becoming highly exploitable."
+        },
+        "slice_fixed_winrate_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Win rate against the fixed opponent at the high mixture point for the active train/test slice."
+        },
+        "slice_rational_winrate_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "Win rate against rational play at the high mixture point, measuring whether adaptation preserves safety."
         }
       },
       "results": {
