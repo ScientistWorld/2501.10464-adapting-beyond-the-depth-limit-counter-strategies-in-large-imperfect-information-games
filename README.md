@@ -142,4 +142,7 @@ Run each method to produce JSON artifacts in `outputs/`, then run `scripts/evalu
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
+
+## Stop Justification
+- Completed at milestone `method_runs`.
