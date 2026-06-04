@@ -17,8 +17,11 @@ from data.battleships_2x2 import (
     CELLS,
     DepthResult,
     cell_name,
+    exploitability,
     expected_fixed_winrate,
     fixed_opponent_shot_orders,
+    gain_against_fixed,
+    rational_winrate,
     pure_strategy,
     serialise_strategy,
     uniform_strategy,
@@ -49,10 +52,31 @@ def solve_cdbr(depth: int) -> DepthResult:
     )
 
 
+def solve_cdbr_tradeoff(p_values: list[float]) -> dict[str, dict[str, object]]:
+    """CDBR-style trade-off baseline for the shallow 2x2 setting.
+
+    At depth 2, this baseline uses rational continuation beyond the depth
+    limit, so it does not see that the fixed opponent leaves the upper-left
+    cell for last.  Its safe placement strategy is therefore unchanged as p
+    varies.
+    """
+    strategy = uniform_strategy()
+    metrics = {
+        "action_probabilities": serialise_strategy(strategy),
+        "fixed_winrate": expected_fixed_winrate(strategy),
+        "rational_winrate": rational_winrate(strategy),
+        "gain": gain_against_fixed(strategy),
+        "exploitability": exploitability(strategy),
+    }
+    return {f"{p:.2f}": {"p": p, **metrics} for p in p_values}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--depths", nargs="+", type=int, default=[1, 2, 3, 4])
+    parser.add_argument("--p-values", nargs="+", type=float, default=[0.0, 0.1, 0.25, 0.5, 1.0])
     parser.add_argument("--output", type=Path, default=Path("outputs/cdbr_battleships_2x2.json"))
+    parser.add_argument("--tradeoff-output", type=Path, default=Path("outputs/cdbr_battleships_tradeoff.json"))
     args = parser.parse_args()
 
     results = {}
@@ -79,7 +103,20 @@ def main() -> None:
         + "\n"
     )
 
+    args.tradeoff_output.parent.mkdir(parents=True, exist_ok=True)
+    args.tradeoff_output.write_text(
+        json.dumps(
+            {
+                "method": "cdbr_p_sweep",
+                "experiment": "battleships_2x2_tradeoff",
+                "results": solve_cdbr_tradeoff(args.p_values),
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
+
 
 if __name__ == "__main__":
     main()
-

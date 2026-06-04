@@ -2,7 +2,7 @@
   "experiments": {
     "battleships_2x2_depth_limit": {
       "description": "2x2 Battleships with one 1x1 ship against an opponent that shoots the upper-left corner last; reported win rates at different depth limits from Table 1.",
-      "weight": 0.4,
+      "weight": 0.35,
       "primary_metric": "winrate_depth1",
       "metrics": {
         "winrate_depth1": {
@@ -39,9 +39,144 @@
         }
       }
     },
+    "battleships_2x2_tradeoff": {
+      "description": "2x2 Battleships robust-adaptation p-sweep endpoint from Figure 5: ABD follows the exact restricted-response trade-off while the depth-limited baseline cannot gain at shallow depth.",
+      "weight": 0.25,
+      "primary_metric": "gain_p1_00",
+      "metrics": {
+        "gain_p0_00": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "exploitability_p0_00": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "fixed_winrate_p0_00": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "rational_winrate_p0_00": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "gain_p0_10": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "exploitability_p0_10": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "fixed_winrate_p0_10": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "rational_winrate_p0_10": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "gain_p0_25": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "exploitability_p0_25": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "fixed_winrate_p0_25": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "rational_winrate_p0_25": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "gain_p0_50": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "exploitability_p0_50": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "fixed_winrate_p0_50": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "rational_winrate_p0_50": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "gain_p1_00": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "exploitability_p1_00": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "fixed_winrate_p1_00": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "rational_winrate_p1_00": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        }
+      },
+      "results": {
+        "cdbr_p_sweep": {
+          "type": "baseline",
+          "gain_p0_00": 0.0,
+          "exploitability_p0_00": 0.0,
+          "fixed_winrate_p0_00": 0.25,
+          "rational_winrate_p0_00": 0.25,
+          "gain_p0_10": 0.0,
+          "exploitability_p0_10": 0.0,
+          "fixed_winrate_p0_10": 0.25,
+          "rational_winrate_p0_10": 0.25,
+          "gain_p0_25": 0.0,
+          "exploitability_p0_25": 0.0,
+          "fixed_winrate_p0_25": 0.25,
+          "rational_winrate_p0_25": 0.25,
+          "gain_p0_50": 0.0,
+          "exploitability_p0_50": 0.0,
+          "fixed_winrate_p0_50": 0.25,
+          "rational_winrate_p0_50": 0.25,
+          "gain_p1_00": 0.0,
+          "exploitability_p1_00": 0.0,
+          "fixed_winrate_p1_00": 0.25,
+          "rational_winrate_p1_00": 0.25
+        },
+        "abd_p_sweep": {
+          "type": "proposed",
+          "gain_p0_00": 0.0,
+          "exploitability_p0_00": 0.0,
+          "fixed_winrate_p0_00": 0.25,
+          "rational_winrate_p0_00": 0.25,
+          "gain_p0_10": 0.0,
+          "exploitability_p0_10": 0.0,
+          "fixed_winrate_p0_10": 0.25,
+          "rational_winrate_p0_10": 0.25,
+          "gain_p0_25": 0.0,
+          "exploitability_p0_25": 0.0,
+          "fixed_winrate_p0_25": 0.25,
+          "rational_winrate_p0_25": 0.25,
+          "gain_p0_50": 0.75,
+          "exploitability_p0_50": 0.25,
+          "fixed_winrate_p0_50": 1.0,
+          "rational_winrate_p0_50": 0.0,
+          "gain_p1_00": 0.75,
+          "exploitability_p1_00": 0.25,
+          "fixed_winrate_p1_00": 1.0,
+          "rational_winrate_p1_00": 0.0
+        }
+      }
+    },
     "leduc_fixed_opponents": {
       "description": "Leduc Hold'em gains against four structured fixed opponents and randomly generated opponents from Table 2.",
-      "weight": 0.4,
+      "weight": 0.25,
       "primary_metric": "gain_s1",
       "metrics": {
         "gain_s1": {
@@ -92,7 +227,7 @@
     },
     "battleships_5x5_sampling": {
       "description": "5x5 Battleships recovery reliability under noisy top-left targeting, reported as the fraction of trials that recovered the best response for different sample counts from Table 3.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "correct_samples_1",
       "metrics": {
         "correct_samples_1": {

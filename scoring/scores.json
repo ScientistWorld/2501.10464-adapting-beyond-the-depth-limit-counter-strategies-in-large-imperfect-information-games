@@ -15,6 +15,54 @@
           "winrate_depth4": 1.0
         }
       }
+    },
+    "battleships_2x2_tradeoff": {
+      "results": {
+        "abd_p_sweep": {
+          "exploitability_p0_00": 0.0,
+          "exploitability_p0_10": 0.0,
+          "exploitability_p0_25": 0.0,
+          "exploitability_p0_50": 0.25,
+          "exploitability_p1_00": 0.25,
+          "fixed_winrate_p0_00": 0.25,
+          "fixed_winrate_p0_10": 0.25,
+          "fixed_winrate_p0_25": 0.25,
+          "fixed_winrate_p0_50": 1.0,
+          "fixed_winrate_p1_00": 1.0,
+          "gain_p0_00": 0.0,
+          "gain_p0_10": 0.0,
+          "gain_p0_25": 0.0,
+          "gain_p0_50": 0.75,
+          "gain_p1_00": 0.75,
+          "rational_winrate_p0_00": 0.25,
+          "rational_winrate_p0_10": 0.25,
+          "rational_winrate_p0_25": 0.25,
+          "rational_winrate_p0_50": 0.0,
+          "rational_winrate_p1_00": 0.0
+        },
+        "cdbr_p_sweep": {
+          "exploitability_p0_00": 0.0,
+          "exploitability_p0_10": 0.0,
+          "exploitability_p0_25": 0.0,
+          "exploitability_p0_50": 0.0,
+          "exploitability_p1_00": 0.0,
+          "fixed_winrate_p0_00": 0.25,
+          "fixed_winrate_p0_10": 0.25,
+          "fixed_winrate_p0_25": 0.25,
+          "fixed_winrate_p0_50": 0.25,
+          "fixed_winrate_p1_00": 0.25,
+          "gain_p0_00": 0.0,
+          "gain_p0_10": 0.0,
+          "gain_p0_25": 0.0,
+          "gain_p0_50": 0.0,
+          "gain_p1_00": 0.0,
+          "rational_winrate_p0_00": 0.25,
+          "rational_winrate_p0_10": 0.25,
+          "rational_winrate_p0_25": 0.25,
+          "rational_winrate_p0_50": 0.25,
+          "rational_winrate_p1_00": 0.25
+        }
+      }
     }
   }
 }

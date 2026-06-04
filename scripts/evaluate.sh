@@ -30,7 +30,12 @@ mkdir -p scoring
 if [ "$#" -gt 0 ]; then
   artifacts=("$@")
 else
-  artifacts=(outputs/cdbr_battleships_2x2.json outputs/abd_battleships_2x2.json)
+  artifacts=(
+    outputs/cdbr_battleships_2x2.json
+    outputs/abd_battleships_2x2.json
+    outputs/cdbr_battleships_tradeoff.json
+    outputs/abd_battleships_tradeoff.json
+  )
 fi
 
 python eval/evaluate_battleships.py --artifacts "${artifacts[@]}" --output scoring/scores.json

@@ -59,6 +59,43 @@ def expected_fixed_winrate(action_probabilities: dict[Cell, float]) -> float:
     return sum(prob * win_against_orders(cell, orders) for cell, prob in action_probabilities.items())
 
 
+def rational_winrate(action_probabilities: dict[Cell, float]) -> float:
+    """P1 win rate when a rational opponent chooses the best final cell.
+
+    In this simplified game, P2's strategically relevant decision is which
+    hidden cell to leave for the final shot.  Against a mixed placement
+    strategy, a rational P2 leaves a least-likely cell for last.
+    """
+    return min(action_probabilities.values())
+
+
+def game_value() -> float:
+    """Value of the symmetric 2x2 placement game against a rational shooter."""
+    return 1.0 / len(CELLS)
+
+
+def gain_against_fixed(action_probabilities: dict[Cell, float]) -> float:
+    return expected_fixed_winrate(action_probabilities) - game_value()
+
+
+def exploitability(action_probabilities: dict[Cell, float]) -> float:
+    return game_value() - rational_winrate(action_probabilities)
+
+
+def solve_restricted_response(p_fixed: float) -> dict[Cell, float]:
+    """Exact restricted-response placement strategy for the 2x2 game.
+
+    The objective is p * winrate_against_fixed + (1-p) * winrate_against_a
+    rational best responder.  Since the fixed opponent only leaves the upper
+    left cell for last, an optimal solution is either the safe uniform strategy
+    or the fully adapting upper-left placement.  At the tie point we return the
+    safe uniform strategy.
+    """
+    if not 0.0 <= p_fixed <= 1.0:
+        raise ValueError("p_fixed must be in [0, 1]")
+    return pure_strategy(UPPER_LEFT) if p_fixed > game_value() else uniform_strategy()
+
+
 def uniform_strategy() -> dict[Cell, float]:
     return {cell: 1.0 / len(CELLS) for cell in CELLS}
 
@@ -69,4 +106,3 @@ def pure_strategy(cell: Cell) -> dict[Cell, float]:
 
 def serialise_strategy(strategy: dict[Cell, float]) -> dict[str, float]:
     return {cell_name(cell): prob for cell, prob in strategy.items()}
-
