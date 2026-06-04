@@ -64,7 +64,7 @@ For the p=1 best-response special case, the opponent is fixed throughout the gam
 
 ## Baselines and Targets
 
-The minimum benchmark uses the paper's 2x2 Battleships setting with one hidden 1x1 ship and a fixed opponent that avoids the upper-left cell until the final shot. The paper reports that the depth-limited baseline reaches win rates of 0.25, 0.25, 1.00, and 1.00 at depths 1 through 4, while the proposed adaptive player reaches 1.00 at all four depths.
+The minimum benchmark uses the paper's 2x2 Battleships setting with one hidden 1x1 ship and a fixed opponent that avoids the upper-left cell until the final shot. The paper reports that the depth-limited baseline reaches win rates of 0.25, 0.25, 1.00, and 1.00 at depths 1 through 4, while the proposed adaptive player reaches 1.00 at all four depths. The same game is also used for a p-sweep that reports gain against the fixed opponent together with exploitability against rational play.
 
 Additional paper targets include Leduc Hold'em gains against structured and random opponents, plus 5x5 Battleships best-response recovery under sampled value estimates.
 
@@ -137,12 +137,38 @@ Run each method to produce JSON artifacts in `outputs/`, then run `scripts/evalu
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-04 02:11] - method_runs
+- Implemented the paper's ABD p=1 special case for the 2x2 Battleships failure-mode experiment.
+- Implemented and ran the CDBR-style depth-limited baseline and artifact-based evaluator.
+
+### [2026-06-04 02:23] - core_claim
+- Reproduced the paper's Table 1 core claim: ABD wins at all depths while CDBR fails at shallow depths.
+- Verified `bash scripts/reproduce.sh && python validate.py --compare` locally with matching paper and reproduced scores.
+
+### [2026-06-04 02:40] - core_claim_plus
+- Added the 2x2 Battleships p-sweep setting corresponding to the Figure 5 trade-off claim.
+- Scored both gain against the fixed opponent and exploitability against a rational opponent for ABD and the CDBR-style baseline.
+
+### [2026-06-04 02:48] - core_claim_plus
+- CPU container job `eab12e2a-173` passed with exit code 0.
+- Verified both reproduced experiments through `scripts/run.sh` and `python validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.

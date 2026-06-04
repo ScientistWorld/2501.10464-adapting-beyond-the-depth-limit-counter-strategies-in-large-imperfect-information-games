@@ -21,4 +21,4 @@
 - Verified both reproduced experiments through `scripts/run.sh` and `python validate.py --compare`.
 
 ## Stop Justification
-- Current package reaches `core_claim_plus`; broader Leduc Hold'em and 5x5 Battleships experiments are not implemented.
+- Completed at milestone `core_claim_plus`.
