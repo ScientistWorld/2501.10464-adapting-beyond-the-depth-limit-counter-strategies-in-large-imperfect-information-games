@@ -1,20 +1,76 @@
+# Overview
+
+- **Paper ID:** 2501.10464
+- **Title:** Adapting Beyond the Depth Limit: Counter Strategies in Large Imperfect Information Games
+- **Domain:** Imperfect-information games / opponent adaptation
+- **TL;DR:** The paper introduces ABD, a depth-limited online game-solving method that uses opponent-specific matrix-valued leaf states to exploit known opponent mistakes beyond the search horizon.
+
+## Short Summary
+
+The paper studies robust adaptation to known sub-rational opponents in large imperfect-information zero-sum games. Existing depth-limited methods assume rational continuation after the depth limit, which prevents them from using opponent-model information about later mistakes. ABD addresses this by using matrix-valued states whose continuation values incorporate the fixed opponent model. The paper reports strong gains in simplified Battleships, Leduc Hold'em, and a larger sampled Battleships setting.
+
+## Key Results
+
+- In 2x2 Battleships, ABD reaches 1.00 win rate at depths 1-4, while CDBR remains at 0.25 for depths 1-2.
+- In Leduc Hold'em, ABD improves gains against several structured fixed opponents, including 2.3 vs. 1.0 on S1 and 4.2 vs. 1.0 on S3.
+- In 5x5 Battleships with noisy sampled values, best-response recovery rises from 83% with one sample to 100% with five samples.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can an online player in a large imperfect-information zero-sum game adapt to a known, sub-rational opponent while retaining protection against rational opponents? The key challenge is that online play often uses depth-limited search, so a useful method must still exploit opponent mistakes that occur after the immediate lookahead horizon.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Depth-limited search is necessary in large games such as poker and Battleships, but assuming optimal play after the depth limit can hide exploitable opponent behavior. A good solution enables real-time play that benefits from opponent models without becoming arbitrarily unsafe.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should choose high-value actions against a fixed opponent whose mistakes may occur beyond the search depth. When robustness is evaluated, it should also report the cost of adaptation through exploitability or an equivalent safety metric.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper proposes Adapting Beyond Depth-limit (ABD), an online robust-adaptation method for imperfect-information games. ABD is designed to exploit a known opponent's mistakes even when those mistakes occur beyond the current depth-limited search horizon.
+
+## Approach
+
+ABD combines restricted Nash response with depth-limited solving based on matrix-valued states. At the depth limit, each player selects from a portfolio of continuation strategies, and the leaf payoff is the utility matrix induced by the selected pair. In the fixed-opponent branch of the robust adaptation game, ABD replaces the opponent's continuation portfolio with the known opponent model, so future opponent mistakes remain visible to the search.
+
+For the p=1 best-response special case, the opponent is fixed throughout the game. The resulting game can be solved by a single backward-induction pass over the lookahead tree after computing opponent-specific leaf values.
+
+## Main Claims
+
+- Primary: ABD can exploit mistakes that occur beyond the depth limit, where prior depth-limited response methods fail.
+- Robustness: varying the adaptation probability trades off gain against exploitability and recovers restricted Nash response behavior when the portfolio is sufficient.
+- Practicality: matrix-valued states require evaluating a finite strategy portfolio rather than repeatedly querying an optimal value function over arbitrary reach distributions.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- **Win rate**: probability that player 1 wins against the specified fixed opponent. Higher is better.
+- **Gain**: expected utility above the game value against a fixed opponent. Higher is better.
+- **Exploitability / safety**: amount a rational opponent can gain by best-responding. Lower is better when reported.
+- **Best-response recovery rate**: fraction of trials in which the selected action matches the best response under noisy estimates. Higher is better.
+
+## Baselines and Targets
+
+The minimum benchmark uses the paper's 2x2 Battleships setting with one hidden 1x1 ship and a fixed opponent that avoids the upper-left cell until the final shot. The paper reports that the depth-limited baseline reaches win rates of 0.25, 0.25, 1.00, and 1.00 at depths 1 through 4, while the proposed adaptive player reaches 1.00 at all four depths.
+
+Additional paper targets include Leduc Hold'em gains against structured and random opponents, plus 5x5 Battleships best-response recovery under sampled value estimates.
+
+## Evaluation Protocol
+
+Run each method to produce JSON artifacts in `outputs/`, then run `scripts/evaluate.sh`. The evaluator reads those artifacts and writes `scoring/scores.json`; it must not rerun the method internally. For the 2x2 Battleships core experiment, evaluate depths 1, 2, 3, and 4 against the same fixed opponent model.
 
 ---
 
@@ -47,12 +103,43 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 - **Milestone**: `none` | **Status**: error
 - **Working time**: 30m | **GPU**: 0.0h
 
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 2 total (1 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-04 00:00] - none
+- Read the paper summary and identified ABD as a depth-limited robust-adaptation method using matrix-valued continuation states.
+- Selected the paper's 2x2 Battleships Table 1 experiment as the minimum core-claim reproduction.
+
+### [2026-06-04 00:00] - method_runs
+- Implemented the 2x2 Battleships game, fixed opponent model, ABD p=1 special case, and CDBR-style baseline.
+- Added scripts that run both methods and write artifacts for evaluator-based scoring.
+
+### [2026-06-04 00:00] - core_claim
+- Reproduced the Table 1 failure mode: CDBR scores 0.25 at shallow depths 1-2, while ABD scores 1.00 at all depths by using fixed-opponent continuation values beyond the depth limit.
+
+### [2026-06-04 02:05] - core_claim
+- Audited the inherited workspace after milestone reset.
+- Confirmed `method/` implements the paper's actual ABD p=1 computation for the 2x2 Battleships core experiment rather than a learned surrogate.
+- Reran `python validate.py --compare`; scoring and import-separation checks pass.
+
+### [2026-06-04 02:08] - core_claim
+- Investigated failed CPU smoke job `18987009-101`; the compute container could not import workspace-local `data` from scripts invoked by file path.
+- Added explicit `PYTHONPATH=/home/user` setup to all runtime scripts and verified `env -i PATH="$PATH" HOME=/home/user bash /home/user/scripts/run.sh` passes.
+
+### [2026-06-04 02:10] - core_claim
+- Compute job `91ab0b7a-ab3` completed successfully in the container.
+- The job reran `scripts/run.sh`, reproduced CDBR and ABD Table 1 scores, and passed `python validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
-
-## Stop Justification
-- Completed at milestone `none`.
+**Current: core_claim**
