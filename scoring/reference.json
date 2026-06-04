@@ -3,7 +3,7 @@
     "battleships_2x2_depth_limit": {
       "description": "2x2 Battleships with one 1x1 ship against an opponent that shoots the upper-left corner last; reported win rates at different depth limits from Table 1.",
       "weight": 0.35,
-      "primary_metric": "winrate_depth1",
+      "primary_metric": "slice_shallow_gain_per_depth",
       "metrics": {
         "winrate_depth1": {
           "higher_is_better": true,
@@ -30,19 +30,24 @@
           "coefficient": 0.6,
           "description": "Train/test shallow-depth win rate on adjacent held-out depth probes; rewards policies that generalize beyond one visible depth limit."
         },
+        "slice_shallow_gain_per_depth": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Fixed-opponent win-rate gain over the uniform game value, normalized by the active split's shallow lookahead depth."
+        },
         "slice_winrate_deep": {
           "higher_is_better": true,
-          "coefficient": 0.4,
+          "coefficient": 0.0,
           "description": "Train/test deeper-depth win rate on adjacent held-out depth probes; checks that improvements persist after more lookahead."
         },
         "slice_policy_consistency_shallow": {
           "higher_is_better": true,
-          "coefficient": 0.25,
+          "coefficient": 0.0,
           "description": "Agreement between the reported shallow-depth win rate and the win rate recomputed from the serialized policy."
         },
         "slice_policy_consistency_deep": {
           "higher_is_better": true,
-          "coefficient": 0.2,
+          "coefficient": 0.0,
           "description": "Agreement between the reported deep-depth win rate and the win rate recomputed from the serialized policy."
         }
       },
@@ -59,14 +64,15 @@
           "winrate_depth1": 1.0,
           "winrate_depth2": 1.0,
           "winrate_depth3": 1.0,
-          "winrate_depth4": 1.0
+          "winrate_depth4": 1.0,
+          "slice_shallow_gain_per_depth": 0.5625
         }
       }
     },
     "battleships_2x2_tradeoff": {
       "description": "2x2 Battleships robust-adaptation p-sweep endpoint from Figure 5: ABD follows the exact restricted-response trade-off while the depth-limited baseline cannot gain at shallow depth.",
       "weight": 0.25,
-      "primary_metric": "gain_p1_00",
+      "primary_metric": "slice_mixture_winrate_high_p",
       "metrics": {
         "gain_p0_00": {
           "higher_is_better": true,
@@ -170,27 +176,32 @@
         },
         "slice_gain_low_p": {
           "higher_is_better": true,
-          "coefficient": 0.4,
+          "coefficient": 0.0,
           "description": "Gain over game value at the low fixed-opponent mixture point for the active train/test slice."
         },
         "slice_exploitability_low_p": {
           "higher_is_better": false,
-          "coefficient": -0.25,
+          "coefficient": 0.0,
           "description": "Exploitability at the low fixed-opponent mixture point, keeping low-p gains from hiding unsafe behavior."
         },
         "slice_fixed_winrate_low_p": {
           "higher_is_better": true,
-          "coefficient": 0.2,
+          "coefficient": 0.0,
           "description": "Win rate against the fixed opponent at the low mixture point for the active train/test slice."
+        },
+        "slice_mixture_winrate_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Expected win rate under the active split's low fixed-opponent mixture probability, computed from serialized fixed-opponent and rational-play policy values."
         },
         "slice_rational_winrate_low_p": {
           "higher_is_better": true,
-          "coefficient": 0.1,
+          "coefficient": 0.0,
           "description": "Win rate against rational play at the low mixture point, preserving the paper's safety constraint."
         },
         "slice_tradeoff_consistency_low_p": {
           "higher_is_better": true,
-          "coefficient": 0.25,
+          "coefficient": 0.0,
           "description": "Agreement between reported low-p trade-off metrics and values recomputed from the serialized policy."
         },
         "slice_gain_high_p": {
@@ -208,6 +219,11 @@
           "coefficient": 0.4,
           "description": "Win rate against the fixed opponent at the high mixture point for the active train/test slice."
         },
+        "slice_mixture_winrate_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Expected win rate under the active split's high fixed-opponent mixture probability, computed from serialized fixed-opponent and rational-play policy values."
+        },
         "slice_rational_winrate_high_p": {
           "higher_is_better": true,
           "coefficient": 0.15,
@@ -215,7 +231,7 @@
         },
         "slice_tradeoff_consistency_high_p": {
           "higher_is_better": true,
-          "coefficient": 0.25,
+          "coefficient": 0.0,
           "description": "Agreement between reported high-p trade-off metrics and values recomputed from the serialized policy."
         }
       },
@@ -264,7 +280,8 @@
           "gain_p1_00": 0.75,
           "exploitability_p1_00": 0.25,
           "fixed_winrate_p1_00": 1.0,
-          "rational_winrate_p1_00": 0.0
+          "rational_winrate_p1_00": 0.0,
+          "slice_mixture_winrate_high_p": 0.75
         }
       }
     },

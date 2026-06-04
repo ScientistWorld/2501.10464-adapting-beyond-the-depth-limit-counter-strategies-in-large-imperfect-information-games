@@ -50,6 +50,12 @@ def rational_winrate_from_policy(policy: dict[str, float]) -> float:
     return min(policy.values())
 
 
+def mixture_winrate_from_policy(policy: dict[str, float], p_value: float) -> float:
+    fixed = fixed_winrate_from_policy(policy)
+    rational = rational_winrate_from_policy(policy)
+    return p_value * fixed + (1.0 - p_value) * rational
+
+
 def consistency_score(reported: float, recomputed: float) -> float:
     return max(0.0, 1.0 - abs(reported - recomputed))
 
@@ -97,6 +103,10 @@ def load_depth_artifact(data: dict, path: Path) -> dict[str, float]:
             winrate,
             fixed_winrate_from_policy(policy),
         )
+        if tier == "shallow":
+            metrics["slice_shallow_gain_per_depth"] = (
+                fixed_winrate_from_policy(policy) - GAME_VALUE
+            ) / float(depth)
     return metrics
 
 
@@ -107,6 +117,7 @@ def load_tradeoff_artifact(data: dict, path: Path) -> dict[str, float]:
         if p_key not in results:
             raise KeyError(f"{path} is missing p={p_key} required by the test split")
         result = results[p_key]
+        p_value = float(p_key)
         for source_field, metric_stem in TRADEOFF_FIELDS.items():
             metrics[f"slice_{metric_stem}_{tier}"] = float(result[source_field])
         policy = normalised_policy(result, path)
@@ -121,6 +132,10 @@ def load_tradeoff_artifact(data: dict, path: Path) -> dict[str, float]:
             for source_field in TRADEOFF_FIELDS
         ]
         metrics[f"slice_tradeoff_consistency_{tier}"] = max(0.0, 1.0 - sum(errors) / len(errors))
+        metrics[f"slice_mixture_winrate_{tier}"] = mixture_winrate_from_policy(
+            policy,
+            p_value,
+        )
     return metrics
 
 
