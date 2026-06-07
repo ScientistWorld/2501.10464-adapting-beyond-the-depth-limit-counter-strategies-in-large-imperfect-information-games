@@ -6,7 +6,7 @@ The workspace implements the paper's 2x2 Battleships experiment from Table 1. Th
 
 The workspace also implements the 2x2 robust-adaptation p-sweep corresponding to Figure 5. For the same game, the robust matrix game is solved for p values 0.00, 0.10, 0.25, 0.50, and 1.00 with a small LP vertex solver, and both gain against the fixed opponent and exploitability against a rational opponent are reported.
 
-Final audit on 2026-06-07 re-read the paper's experiment descriptions, the ABD implementation, the CDBR baseline, the evaluator, and the runtime scripts. The evaluator still reads JSON artifacts only and does not import from `method/`, and the generated core dump in the workspace root was removed.
+Final audit on 2026-06-07 re-read the paper's experiment descriptions, the ABD implementation, the CDBR baseline, the evaluator, and the runtime scripts. The evaluator still reads JSON artifacts only and does not import from `method/`. A fresh local compile, reproduction run, and `python validate.py --compare` passed.
 
 ## Results
 
@@ -39,7 +39,7 @@ Retry job `91ab0b7a-ab3` passed with the fixed scripts.
 
 Continuation audit: the current method, baseline, and evaluator were re-read. The method code contains the ABD matrix-valued depth-limited leaf construction and robust p-sweep LP; the evaluator reads JSON artifacts only and does not import from `method/`. A fresh local run of `python -m py_compile data/battleships_2x2.py method/abd_battleships.py baseline/cdbr_battleships.py eval/evaluate_battleships.py && bash scripts/reproduce.sh && python validate.py --compare` passed, and job `d8b56e71-c2c` confirmed the same result inside the compute container.
 
-Final audit: local `python validate.py --compare` passed again on 2026-06-07, including import-separation, artifact-reading, shared-path, and train/test structural checks.
+Final audit: local `python -m py_compile data/battleships_2x2.py method/abd_battleships.py baseline/cdbr_battleships.py eval/evaluate_battleships.py`, `bash scripts/reproduce.sh`, and `python validate.py --compare` passed again on 2026-06-07, including import-separation, artifact-reading, shared-path, and train/test structural checks.
 
 ## Deviations from Paper
 
