@@ -1,6 +1,6 @@
 # Re-run the actual method, baseline, evaluator, and validation inside the container.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU job reruns scripts/reproduce.sh and python validate.py --compare for the ABD 2x2 Battleships depth-limit core claim plus p-sweep tradeoff."
+notes: "Packaging audit passed: no external artifacts are required and fresh-clone path checks validate."
