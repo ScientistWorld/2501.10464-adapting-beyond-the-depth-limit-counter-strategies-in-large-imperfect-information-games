@@ -19,3 +19,7 @@
 ### [2026-06-04 02:37] - core_claim_plus
 - CPU container job `d8b56e71-c2c` passed with exit code 0.
 - The job reran `scripts/reproduce.sh` and `python validate.py --compare`; reproduced 2x2 Battleships depth-limit and p-sweep scores match the packaged reference entries, and all structural validation checks passed.
+
+### [2026-06-07 00:36] - core_claim_plus
+- Re-audited the existing reproduction against the paper text and code separation requirements.
+- Local `python validate.py --compare` passes; no further job is needed because the same run was already verified in CPU container job `d8b56e71-c2c`.

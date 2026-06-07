@@ -1,6 +1,5 @@
-# Re-run the actual method, baseline, evaluator, and validation inside the container.
 action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaging audit passed: no external artifacts are required and fresh-clone path checks validate."
+notes: "Final audit passed. ABD matrix-valued 2x2 Battleships Table 1 and Figure 5 p-sweep reproduction is implemented, evaluated from artifacts, locally validated, and already verified in CPU container job d8b56e71-c2c."
