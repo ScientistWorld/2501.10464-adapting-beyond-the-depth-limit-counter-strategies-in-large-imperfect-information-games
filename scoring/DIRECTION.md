@@ -4,13 +4,13 @@
 
 This benchmark concerns online opponent adaptation in imperfect-information games under depth-limited search. The scientific question is how to use a known opponent model beyond the immediate lookahead horizon without changing the underlying game.
 
-## Core Contribution
+## Allowed Direction
 
-The reproduced contribution is opponent-model-aware continuation evaluation at depth-limited leaves. Improvements should remain in the family of depth-limited game-solving methods that reason over future strategies or continuation values.
+Improvements should remain in the family of online game-solving methods for imperfect-information games. A valid submission should use the fixed-opponent information during decision making and should explicitly report both payoff against that opponent and safety against rational play.
 
 ## Approach Scope
 
-Work should focus on better continuation portfolios, better value estimation, improved robust trade-off solving, or extensions to additional imperfect-information games while preserving artifact-based evaluation.
+Work may improve the decision rule, the opponent-model use, the robustness trade-off, or the coverage of additional imperfect-information game settings while preserving artifact-based evaluation.
 
 ## Out of Bounds
 

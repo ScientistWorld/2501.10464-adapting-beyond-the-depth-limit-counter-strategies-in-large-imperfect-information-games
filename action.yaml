@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit passed. ABD matrix-valued 2x2 Battleships Table 1 and Figure 5 p-sweep reproduction is implemented, evaluated from artifacts, locally validated, and already verified in CPU container job d8b56e71-c2c."
+notes: "Final verification passed at core_claim_plus; method-safe docs, artifact-based evaluation, train/test evaluators, and validation checks are ready for gym use."
