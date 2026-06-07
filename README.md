@@ -319,6 +319,32 @@ Run each method to produce JSON artifacts in `outputs/`, then run `scripts/evalu
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-04 02:23] - core_claim
+- Implemented and verified the paper's 2x2 Battleships depth-limit experiment.
+- ABD p=1 reaches 1.00 win rate at depths 1-4, while the CDBR-style baseline remains at 0.25 for depths 1-2.
+
+### [2026-06-04 02:40] - core_claim_plus
+- Added the 2x2 robust-adaptation p-sweep from Figure 5 with gain and exploitability metrics.
+- Verified the expanded reproduction in compute job `eab12e2a-173` and locally with `python validate.py --compare`.
+
+### [2026-06-04 02:35] - core_claim_plus
+- Replaced the earlier closed-form ABD shortcut with explicit matrix-valued depth-limit leaves over the paper's four avoid-cell continuation strategies.
+- Local `bash scripts/reproduce.sh && python validate.py --compare` passes; submitting a CPU test job to verify the corrected implementation inside the container.
+
+### [2026-06-04 02:37] - core_claim_plus
+- CPU container job `d8b56e71-c2c` passed with exit code 0.
+- The job reran `scripts/reproduce.sh` and `python validate.py --compare`; reproduced 2x2 Battleships depth-limit and p-sweep scores match the packaged reference entries, and all structural validation checks passed.
+
+</details>
+
 
 ---
 
