@@ -1,4 +1,6 @@
-# Train/test split scores were produced by the CPU evaluation job and validated.
-action: done
+# Re-run the actual method, baseline, evaluator, and validation inside the container.
+action: submit
 gpus: 0
-notes: "Artifact-backed 2x2 Battleships split; 17 train metrics, 17 test metrics across two experiments/four methods; active metrics separate ABD from CDBR and train/test differ on shallow-gain/high-p mixture without collapse. Caveat: reference still contains unscored Leduc/5x5 paper context outside this split."
+test: false
+milestone: core_claim_plus
+notes: "CPU job reruns scripts/reproduce.sh and python validate.py --compare for the ABD 2x2 Battleships depth-limit core claim plus p-sweep tradeoff."
