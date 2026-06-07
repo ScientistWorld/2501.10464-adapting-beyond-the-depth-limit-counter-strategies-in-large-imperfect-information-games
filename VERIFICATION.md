@@ -6,13 +6,14 @@ The workspace started at `core_claim_plus`. That milestone is justified: the imp
 
 ## Issues Found
 
-- Minor: `scoring/DIRECTION.md` described the allowed research direction using solution-specific mechanism language. This was too revealing for from-scratch agents, although it did not affect code or scores.
-- Cosmetic: unrelated pre-existing dirty workspace entries remain (`README.md`, `manifest.json`, and deleted `trajectory/*` files). They appear to be system artifacts and were not modified.
+- Minor: tracked raw `trajectory/turn_*_raw.jsonl` files were already deleted in the worktree even though `trajectory/` is ignored and should not ship as gym content.
+- Cosmetic: root `README.md` and `manifest.json` are mounted as busy character devices in this session, so Git reports them as modified and they cannot be restored from inside the workspace. They appear to be platform artifacts rather than reproduction files.
 
 ## Fixes Applied
 
-- Reworded `scoring/DIRECTION.md` to keep the research direction method-safe: it now constrains future work to online opponent adaptation in imperfect-information games, fixed-opponent use, robustness reporting, and artifact-based evaluation without naming the reproduced method's internal mechanism.
+- Staged the deletion of tracked raw trajectory logs so they no longer ship with the benchmark. The ignored `trajectory/` runtime directory itself may still exist locally.
 - Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+- Rechecked method-agnostic documentation, scoring weights/coefficients, eval-method separation, download portability, and shared-path references. No critical issues were found.
 
 ## Final Judgment
 

@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit passed at core_claim_plus: compiled method/eval modules, reran scripts/reproduce.sh, and validate.py --compare passed. Existing CPU container job d8b56e71-c2c already verified the corrected implementation."
+notes: "Final verification passed at core_claim_plus: evaluator scripts and validate.py --compare pass; docs and scoring are method-safe for the reproduced 2x2 Battleships gym."

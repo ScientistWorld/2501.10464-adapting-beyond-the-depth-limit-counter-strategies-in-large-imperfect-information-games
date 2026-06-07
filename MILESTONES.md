@@ -23,3 +23,7 @@
 ### [2026-06-07 00:32] - core_claim_plus
 - Re-audited the existing reproduction against the paper text, method implementation, artifact-based evaluator, and script entry points.
 - Local `python -m py_compile`, `bash scripts/reproduce.sh`, and `python validate.py --compare` pass; no further job is needed because the same corrected implementation was already verified in CPU container job `d8b56e71-c2c`.
+
+### [2026-06-07 00:36] - core_claim_plus
+- Final verification confirmed problem/method separation, artifact-based scoring, train/test evaluator wiring, and no shared-path or download portability issues.
+- `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare` all pass.
