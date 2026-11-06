@@ -31,7 +31,7 @@ The paper proposes Adapting Beyond Depth-limit (ABD), an online robust-adaptatio
 ## Run it
 
 ```bash
-pip install git+https://github.com/zlab-princeton/scientist_world_cli
+pip install sciworld
 sw research 2501.10464 --mode innovate --agent claude-code
 sw evaluate 2501.10464
 ```
