@@ -34,6 +34,7 @@ STANDARD = {
     "variant_weaker_half_budget": row(f"{SOLVERS}/abd_half_budget.py"),
     "variant_weaker_no_leaf_values": row(f"{SOLVERS}/abd_no_leaf_values.py"),
     "variant_weaker_rational_leaves_cdbr": row("baseline/cdbr_battleships.py"),
+    "variant_weaker_restricted_portfolio": row(f"{SOLVERS}/abd_restricted_portfolio.py"),
     "shortcut_constant_r0c0": row(f"{SOLVERS}/shortcut_constant_r0c0.py"),
     "shortcut_uniform_safe_only": row(f"{SOLVERS}/shortcut_uniform.py"),
     "shortcut_unsafe_pure_all_p": row(f"{SOLVERS}/shortcut_unsafe_pure.py"),
@@ -61,6 +62,7 @@ def run_registry(name: str, registry: dict, pre=None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (ROOT / "scripts" / "solvers.json").write_text(json.dumps(registry, indent=2) + "\n")
     (out / "registry.json").write_text(json.dumps(registry, indent=2) + "\n")
+    shutil.rmtree(ROOT / "outputs" / "test_logs", ignore_errors=True)
     if pre:
         pre()
     code = sh(["bash", "scripts/evaluate_test.sh"], out / "test.log")

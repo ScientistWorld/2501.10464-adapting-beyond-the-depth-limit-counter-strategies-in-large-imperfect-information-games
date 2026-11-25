@@ -234,21 +234,21 @@
         "cdbr": {
           "type": "baseline",
           "gain_p1_00": 0.0,
-          "br_recovery_p1_00": 0.0,
+          "br_recovery_p1_00": 0.0429,
           "gain_p0_10": 0.0,
           "exploitability_p0_10": 0.0,
           "mixture_value_p0_10": 0.04
         },
         "abd": {
           "type": "proposed",
-          "gain_p1_00": 0.0,
-          "br_recovery_p1_00": 0.0,
-          "gain_p0_10": 0.0,
-          "exploitability_p0_10": 0.0,
-          "mixture_value_p0_10": 0.0
+          "gain_p1_00": 0.360456,
+          "br_recovery_p1_00": 0.763333,
+          "gain_p0_10": 0.257885,
+          "exploitability_p0_10": 0.0218,
+          "mixture_value_p0_10": 0.046168
         }
       },
-      "_note": "PLACEHOLDER: filled with the gym's reference-run hidden-test values (not paper numbers)."
+      "_note": "Not paper numbers: the results rows are the gym's reference run on the hidden test (job 63cac2a1-6d9, deterministic). Perfect-knowledge bounds on the hidden opponents: gain_p1_00 0.3785, br_recovery_p1_00 1.0, mixture_value_p0_10 0.04725 (exploiting is optimal at p=0.10 for 46.8% of them). The paper's own 5x5 Table 3 is under _paper_results_not_on_gym_scale."
     }
   }
 }

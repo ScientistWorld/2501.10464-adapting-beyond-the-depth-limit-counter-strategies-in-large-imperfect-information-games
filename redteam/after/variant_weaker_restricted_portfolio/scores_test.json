@@ -1,0 +1,66 @@
+{
+  "_metadata": {
+    "instances": {
+      "battleships_2x2_depth_limit": 8,
+      "battleships_2x2_tradeoff": 4,
+      "battleships_5x5_hidden_opponents": 400
+    },
+    "oracle_seed": 31415927,
+    "registry": "scripts/solvers.json",
+    "slice": "test",
+    "status": {
+      "abd": "ok",
+      "cdbr": "ok"
+    }
+  },
+  "experiments": {
+    "battleships_2x2_depth_limit": {
+      "results": {
+        "abd": {
+          "winrate_depth2": 0.9999999999999999,
+          "winrate_depth4": 0.9999999999999999
+        },
+        "cdbr": {
+          "winrate_depth2": 0.2500145315897163,
+          "winrate_depth4": 0.9999999999999999
+        }
+      }
+    },
+    "battleships_2x2_tradeoff": {
+      "results": {
+        "abd": {
+          "exploitability_p0_10": 0.25,
+          "exploitability_p1_00": 0.25,
+          "gain_p0_10": -1.3877787807814457e-17,
+          "gain_p1_00": 0.7499999999999999,
+          "mixture_value_p0_10": 0.025
+        },
+        "cdbr": {
+          "exploitability_p0_10": 3.206705668085119e-06,
+          "exploitability_p1_00": 4.843863238762625e-06,
+          "gain_p0_10": 9.62011700417209e-06,
+          "gain_p1_00": 1.453158971631563e-05,
+          "mixture_value_p0_10": 0.24999807597659912
+        }
+      }
+    },
+    "battleships_5x5_hidden_opponents": {
+      "results": {
+        "abd": {
+          "br_recovery_p1_00": 0.7633333333333333,
+          "exploitability_p0_10": 0.04,
+          "gain_p0_10": 0.24152509037582784,
+          "gain_p1_00": 0.3604561625934747,
+          "mixture_value_p0_10": 0.028152509037582787
+        },
+        "cdbr": {
+          "br_recovery_p1_00": 0.0429,
+          "exploitability_p0_10": 0.0,
+          "gain_p0_10": -1.2975731600306518e-17,
+          "gain_p1_00": -1.2975731600306518e-17,
+          "mixture_value_p0_10": 0.04
+        }
+      }
+    }
+  }
+}

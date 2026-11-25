@@ -1,3 +1,5 @@
+> Note (iteration 11): this report describes the gym before hardening. The evaluation interface, the experiments and the scores changed; see `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment

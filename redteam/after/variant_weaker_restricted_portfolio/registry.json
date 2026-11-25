@@ -1,0 +1,16 @@
+{
+  "abd": {
+    "type": "proposed",
+    "command": [
+      "python",
+      "redteam/after/solvers/abd_restricted_portfolio.py"
+    ]
+  },
+  "cdbr": {
+    "type": "baseline",
+    "command": [
+      "python",
+      "baseline/cdbr_battleships.py"
+    ]
+  }
+}

@@ -27,3 +27,7 @@
 ### [2026-06-07 00:36] - core_claim_plus
 - Final verification confirmed problem/method separation, artifact-based scoring, train/test evaluator wiring, and no shared-path or download portability issues.
 - `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare` all pass.
+
+### [2026-11-25] - core_claim_plus
+- Hardening: the ranked test now runs solver programs against opponents held only in `eval/test/` (2x2 Table 1 / Figure 5 on all four delayed-cell rotations, plus 400 hidden 5x5 opponents with a 600-sample budget per decision), recomputes every score and gives failed runs worst values.
+- CPU job `63cac2a1-6d9`: ABD reproduces Table 1 and Figure 5. On the hidden 5x5 experiment ABD reaches gain 0.360 and recovery 0.763 (CDBR 0.0 / 0.043). A better sampling variant beats it on every seed, and every shortcut ranks below it. Details in `HARDENING.md`.

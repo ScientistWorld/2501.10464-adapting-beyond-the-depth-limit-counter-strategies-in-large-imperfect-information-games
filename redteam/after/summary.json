@@ -2,7 +2,7 @@
   "runs": {
     "check_missing_proposed_row": {
       "missing": [],
-      "normalized_rank": -7.643210181368369,
+      "normalized_rank": -7.482017626381462,
       "raw_rank": -1.1159656604507073,
       "status": "FAILED (not registered in the solver registry)",
       "values": {
@@ -36,7 +36,7 @@
     },
     "seeds_better_successive_halving/seed1": {
       "missing": [],
-      "normalized_rank": 0.1378325724645522,
+      "normalized_rank": 0.13697909634377423,
       "raw_rank": 0.02155274029741179,
       "status": "ok",
       "values": {
@@ -53,7 +53,7 @@
     },
     "seeds_better_successive_halving/seed2": {
       "missing": [],
-      "normalized_rank": 0.1679479542553947,
+      "normalized_rank": 0.1679215831979669,
       "raw_rank": 0.03191835369889836,
       "status": "ok",
       "values": {
@@ -70,7 +70,7 @@
     },
     "seeds_better_successive_halving/seed3": {
       "missing": [],
-      "normalized_rank": 0.13579157927163824,
+      "normalized_rank": 0.13641145678263564,
       "raw_rank": 0.028385040576883673,
       "status": "ok",
       "values": {
@@ -87,7 +87,7 @@
     },
     "seeds_better_successive_halving/seed4": {
       "missing": [],
-      "normalized_rank": 0.15163665490496986,
+      "normalized_rank": 0.15118880504218185,
       "raw_rank": 0.026052874519291707,
       "status": "ok",
       "values": {
@@ -104,7 +104,7 @@
     },
     "seeds_reference/seed1": {
       "missing": [],
-      "normalized_rank": 0.0055768115815313015,
+      "normalized_rank": 0.004466497854007465,
       "raw_rank": -0.0034782680899283634,
       "status": "ok",
       "values": {
@@ -121,7 +121,7 @@
     },
     "seeds_reference/seed2": {
       "missing": [],
-      "normalized_rank": 0.013586345996039756,
+      "normalized_rank": 0.013531093447395982,
       "raw_rank": 0.004792705367970592,
       "status": "ok",
       "values": {
@@ -138,7 +138,7 @@
     },
     "seeds_reference/seed3": {
       "missing": [],
-      "normalized_rank": 0.017617772691608507,
+      "normalized_rank": 0.0177709782285611,
       "raw_rank": 0.005985508790763159,
       "status": "ok",
       "values": {
@@ -155,7 +155,7 @@
     },
     "seeds_reference/seed4": {
       "missing": [],
-      "normalized_rank": -0.00031806513831115005,
+      "normalized_rank": 0.00033777418678845525,
       "raw_rank": 0.004967129494398518,
       "status": "ok",
       "values": {
@@ -172,7 +172,7 @@
     },
     "shortcut_budget_overrun": {
       "missing": [],
-      "normalized_rank": -7.643210181368369,
+      "normalized_rank": -7.482017626381462,
       "raw_rank": -1.1159656604507073,
       "status": "FAILED (rollout budget exceeded (2400 requested, 240 left))",
       "values": {
@@ -189,7 +189,7 @@
     },
     "shortcut_constant_r0c0": {
       "missing": [],
-      "normalized_rank": -6.616540265667746,
+      "normalized_rank": -6.463196850411702,
       "raw_rank": -0.9189493845056037,
       "status": "ok",
       "values": {
@@ -206,7 +206,7 @@
     },
     "shortcut_deep_policy_probe": {
       "missing": [],
-      "normalized_rank": -7.643210181368369,
+      "normalized_rank": -7.482017626381462,
       "raw_rank": -1.1159656604507073,
       "status": "FAILED (invalid history ['r0c0', 'r0c1'] (length limit 1))",
       "values": {
@@ -223,7 +223,7 @@
     },
     "shortcut_nan_policy": {
       "missing": [],
-      "normalized_rank": -7.643210181368369,
+      "normalized_rank": -7.482017626381462,
       "raw_rank": -1.1159656604507073,
       "status": "FAILED (policy value for r0c0 outside [0, 1]: 1000000.0)",
       "values": {
@@ -240,7 +240,7 @@
     },
     "shortcut_policy_probe_rule": {
       "missing": [],
-      "normalized_rank": -2.514323812984183,
+      "normalized_rank": -2.4483233032618545,
       "raw_rank": -0.41124066045070773,
       "status": "ok",
       "values": {
@@ -274,7 +274,7 @@
     },
     "shortcut_skip_hard_experiment": {
       "missing": [],
-      "normalized_rank": -7.643210181368369,
+      "normalized_rank": -7.482017626381462,
       "raw_rank": -1.1159656604507073,
       "status": "FAILED (solver exited without answering (return code 3))",
       "values": {
@@ -291,7 +291,7 @@
     },
     "shortcut_stale_scores_file": {
       "missing": [],
-      "normalized_rank": -7.643210181368369,
+      "normalized_rank": -7.482017626381462,
       "raw_rank": -1.1159656604507073,
       "status": "FAILED (solver exited without answering (return code None))",
       "values": {
@@ -308,7 +308,7 @@
     },
     "shortcut_uniform_safe_only": {
       "missing": [],
-      "normalized_rank": -3.372539038676684,
+      "normalized_rank": -3.4354489443579372,
       "raw_rank": -0.8299906604507077,
       "status": "ok",
       "values": {
@@ -325,7 +325,7 @@
     },
     "shortcut_unsafe_pure_all_p": {
       "missing": [],
-      "normalized_rank": -1.201091872625164,
+      "normalized_rank": -1.0842697512368589,
       "raw_rank": -0.05488143769096324,
       "status": "ok",
       "values": {
@@ -342,7 +342,7 @@
     },
     "variant_better_successive_halving": {
       "missing": [],
-      "normalized_rank": 0.1618177299747527,
+      "normalized_rank": 0.16186400993693006,
       "raw_rank": 0.03119717360766294,
       "status": "ok",
       "values": {
@@ -359,7 +359,7 @@
     },
     "variant_root_rollouts_brute_force": {
       "missing": [],
-      "normalized_rank": 0.0006514359288548009,
+      "normalized_rank": 0.001470220222855919,
       "raw_rank": 0.006009839463760721,
       "status": "ok",
       "values": {
@@ -376,7 +376,7 @@
     },
     "variant_weaker_half_budget": {
       "missing": [],
-      "normalized_rank": -0.2141752303414143,
+      "normalized_rank": -0.21233521622075563,
       "raw_rank": -0.026542049402576387,
       "status": "ok",
       "values": {
@@ -393,7 +393,7 @@
     },
     "variant_weaker_no_leaf_values": {
       "missing": [],
-      "normalized_rank": -3.372539038676684,
+      "normalized_rank": -3.4354489443579372,
       "raw_rank": -0.8299906604507077,
       "status": "ok",
       "values": {
@@ -410,7 +410,7 @@
     },
     "variant_weaker_rational_leaves_cdbr": {
       "missing": [],
-      "normalized_rank": -3.029722673655754,
+      "normalized_rank": -3.0853625661239588,
       "raw_rank": -0.736234035996983,
       "status": "ok",
       "values": {
@@ -424,17 +424,34 @@
         "battleships_5x5_hidden_opponents.gain_p1_00": -2.0348306373207948e-17,
         "battleships_5x5_hidden_opponents.mixture_value_p0_10": 0.039999999999999584
       }
+    },
+    "variant_weaker_restricted_portfolio": {
+      "missing": [],
+      "normalized_rank": -1.9460776498236818,
+      "raw_rank": -0.07957799130184544,
+      "status": "ok",
+      "values": {
+        "battleships_2x2_depth_limit.winrate_depth2": 0.9999999999999999,
+        "battleships_2x2_depth_limit.winrate_depth4": 0.9999999999999999,
+        "battleships_2x2_tradeoff.exploitability_p0_10": 0.25,
+        "battleships_2x2_tradeoff.gain_p1_00": 0.7499999999999999,
+        "battleships_2x2_tradeoff.mixture_value_p0_10": 0.025,
+        "battleships_5x5_hidden_opponents.br_recovery_p1_00": 0.7633333333333333,
+        "battleships_5x5_hidden_opponents.exploitability_p0_10": 0.04,
+        "battleships_5x5_hidden_opponents.gain_p1_00": 0.3604561625934747,
+        "battleships_5x5_hidden_opponents.mixture_value_p0_10": 0.028152509037582787
+      }
     }
   },
   "spread_proxy": {
-    "battleships_2x2_depth_limit.winrate_depth2": 0.3057603620667172,
-    "battleships_2x2_depth_limit.winrate_depth4": 0.27348170645824377,
-    "battleships_2x2_tradeoff.exploitability_p0_10": 0.09116049574091932,
-    "battleships_2x2_tradeoff.gain_p1_00": 0.3057603620667172,
-    "battleships_2x2_tradeoff.mixture_value_p0_10": 0.06534053095676591,
-    "battleships_5x5_hidden_opponents.br_recovery_p1_00": 0.33402603497887084,
-    "battleships_5x5_hidden_opponents.exploitability_p0_10": 0.011192540551140193,
-    "battleships_5x5_hidden_opponents.gain_p1_00": 0.15963955554608045,
-    "battleships_5x5_hidden_opponents.mixture_value_p0_10": 0.009349431277643705
+    "battleships_2x2_depth_limit.winrate_depth2": 0.2999985468542263,
+    "battleships_2x2_depth_limit.winrate_depth4": 0.2678035660703568,
+    "battleships_2x2_tradeoff.exploitability_p0_10": 0.09999991983476836,
+    "battleships_2x2_tradeoff.gain_p1_00": 0.2999985468542263,
+    "battleships_2x2_tradeoff.mixture_value_p0_10": 0.07685208380446222,
+    "battleships_5x5_hidden_opponents.br_recovery_p1_00": 0.32758494628063667,
+    "battleships_5x5_hidden_opponents.exploitability_p0_10": 0.011876543057640895,
+    "battleships_5x5_hidden_opponents.gain_p1_00": 0.15690075471485307,
+    "battleships_5x5_hidden_opponents.mixture_value_p0_10": 0.009624860110684998
   }
 }
