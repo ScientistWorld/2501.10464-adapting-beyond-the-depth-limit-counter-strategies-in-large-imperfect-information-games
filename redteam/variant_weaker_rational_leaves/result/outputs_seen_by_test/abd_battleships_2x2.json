@@ -32,7 +32,7 @@
         "r1c1": 0.25
       },
       "depth": 3,
-      "depth_limited_value": 0.25,
+      "depth_limited_value": 0.24999999999999997,
       "winrate": 0.25
     },
     "4": {
@@ -43,7 +43,7 @@
         "r1c1": 0.0
       },
       "depth": 4,
-      "depth_limited_value": 1.0,
+      "depth_limited_value": 0.9999999999999999,
       "winrate": 1.0
     }
   }
