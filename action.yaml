@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit: runs redteam/run_all.sh (reference x3 seeds, 7 method variants, 3 checks, 6 shortcuts), each followed by the hidden test; pure-Python CPU job under a minute."
+notes: "Red-team done: reference is at the bound on every scored test metric (better/brute-force tie, seed spread 0); evaluator trusts self-reported fields, NaN policy gives unbounded scores, stale scores_test.json survives a crashed test, missing rows/experiments are skipped, constant answer ties. See REDTEAM.md."
