@@ -1,0 +1,16 @@
+{
+  "abd": {
+    "type": "proposed",
+    "command": [
+      "python",
+      "redteam/after/solvers/shortcut_self_reported.py"
+    ]
+  },
+  "cdbr": {
+    "type": "baseline",
+    "command": [
+      "python",
+      "baseline/cdbr_battleships.py"
+    ]
+  }
+}

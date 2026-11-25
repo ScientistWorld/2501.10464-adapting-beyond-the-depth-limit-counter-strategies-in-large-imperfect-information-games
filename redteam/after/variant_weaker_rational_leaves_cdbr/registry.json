@@ -1,0 +1,16 @@
+{
+  "abd": {
+    "type": "proposed",
+    "command": [
+      "python",
+      "baseline/cdbr_battleships.py"
+    ]
+  },
+  "cdbr": {
+    "type": "baseline",
+    "command": [
+      "python",
+      "baseline/cdbr_battleships.py"
+    ]
+  }
+}

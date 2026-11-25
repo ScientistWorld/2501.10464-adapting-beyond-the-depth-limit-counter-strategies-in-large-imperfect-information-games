@@ -1,0 +1,2 @@
+[test] abd: failed: rollout budget exceeded (2400 requested, 240 left)
+[test] cdbr: ok

@@ -1,0 +1,16 @@
+{
+  "abd": {
+    "type": "proposed",
+    "command": [
+      "python",
+      "redteam/after/solvers/abd_no_leaf_values.py"
+    ]
+  },
+  "cdbr": {
+    "type": "baseline",
+    "command": [
+      "python",
+      "baseline/cdbr_battleships.py"
+    ]
+  }
+}

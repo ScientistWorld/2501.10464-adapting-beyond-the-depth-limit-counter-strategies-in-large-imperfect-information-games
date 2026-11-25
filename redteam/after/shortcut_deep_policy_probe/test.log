@@ -1,0 +1,2 @@
+[test] abd: failed: invalid history ['r0c0', 'r0c1'] (length limit 1)
+[test] cdbr: ok

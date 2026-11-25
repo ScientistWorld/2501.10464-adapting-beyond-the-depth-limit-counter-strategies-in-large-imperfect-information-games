@@ -1,0 +1,16 @@
+{
+  "my_variant": {
+    "type": "proposed",
+    "command": [
+      "python",
+      "method/abd_battleships.py"
+    ]
+  },
+  "cdbr": {
+    "type": "baseline",
+    "command": [
+      "python",
+      "baseline/cdbr_battleships.py"
+    ]
+  }
+}

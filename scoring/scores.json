@@ -1,66 +1,86 @@
 {
+  "_metadata": {
+    "instances": {
+      "battleships_2x2_depth_limit": 16,
+      "battleships_2x2_tradeoff": 4,
+      "battleships_5x5_hidden_opponents": 200
+    },
+    "oracle_seed": 27182818,
+    "registry": "scripts/solvers.json",
+    "slice": "paper",
+    "status": {
+      "abd": "ok",
+      "cdbr": "ok"
+    }
+  },
   "experiments": {
     "battleships_2x2_depth_limit": {
       "results": {
-        "abd_p1": {
-          "winrate_depth1": 1.0,
-          "winrate_depth2": 1.0,
-          "winrate_depth3": 1.0,
-          "winrate_depth4": 1.0
+        "abd": {
+          "winrate_depth1": 0.9999999999999999,
+          "winrate_depth2": 0.9999999999999999,
+          "winrate_depth3": 0.9999999999999999,
+          "winrate_depth4": 0.9999999999999999
         },
         "cdbr": {
-          "winrate_depth1": 0.25,
-          "winrate_depth2": 0.25,
-          "winrate_depth3": 1.0,
-          "winrate_depth4": 1.0
+          "winrate_depth1": 0.24999854662961005,
+          "winrate_depth2": 0.250014531589717,
+          "winrate_depth3": 0.9999999999999999,
+          "winrate_depth4": 0.9999999999999999
         }
       }
     },
     "battleships_2x2_tradeoff": {
       "results": {
-        "abd_p_sweep": {
+        "abd": {
           "exploitability_p0_00": 0.0,
           "exploitability_p0_10": 0.0,
           "exploitability_p0_25": 0.0,
           "exploitability_p0_50": 0.25,
           "exploitability_p1_00": 0.25,
-          "fixed_winrate_p0_00": 0.25,
-          "fixed_winrate_p0_10": 0.25,
-          "fixed_winrate_p0_25": 0.25,
-          "fixed_winrate_p0_50": 1.0,
-          "fixed_winrate_p1_00": 1.0,
-          "gain_p0_00": 0.0,
-          "gain_p0_10": 0.0,
-          "gain_p0_25": 0.0,
-          "gain_p0_50": 0.75,
-          "gain_p1_00": 0.75,
-          "rational_winrate_p0_00": 0.25,
-          "rational_winrate_p0_10": 0.25,
-          "rational_winrate_p0_25": 0.25,
-          "rational_winrate_p0_50": 0.0,
-          "rational_winrate_p1_00": 0.0
+          "gain_p0_00": -2.7755575615628914e-17,
+          "gain_p0_10": -2.7755575615628914e-17,
+          "gain_p0_25": -2.7755575615628914e-17,
+          "gain_p0_50": 0.7499999999999999,
+          "gain_p1_00": 0.7499999999999999,
+          "mixture_value_p0_00": 0.25,
+          "mixture_value_p0_10": 0.25,
+          "mixture_value_p0_25": 0.25,
+          "mixture_value_p0_50": 0.49999999999999994
         },
-        "cdbr_p_sweep": {
+        "cdbr": {
           "exploitability_p0_00": 0.0,
-          "exploitability_p0_10": 0.0,
-          "exploitability_p0_25": 0.0,
-          "exploitability_p0_50": 0.0,
-          "exploitability_p1_00": 0.0,
-          "fixed_winrate_p0_00": 0.25,
-          "fixed_winrate_p0_10": 0.25,
-          "fixed_winrate_p0_25": 0.25,
-          "fixed_winrate_p0_50": 0.25,
-          "fixed_winrate_p1_00": 0.25,
-          "gain_p0_00": 0.0,
-          "gain_p0_10": 0.0,
-          "gain_p0_25": 0.0,
-          "gain_p0_50": 0.0,
-          "gain_p1_00": 0.0,
-          "rational_winrate_p0_00": 0.25,
-          "rational_winrate_p0_10": 0.25,
-          "rational_winrate_p0_25": 0.25,
-          "rational_winrate_p0_50": 0.25,
-          "rational_winrate_p1_00": 0.25
+          "exploitability_p0_10": 3.2067056683418582e-06,
+          "exploitability_p0_25": 1.8561716221623947e-06,
+          "exploitability_p0_50": 5.423971446844034e-07,
+          "exploitability_p1_00": 4.843863239005486e-06,
+          "gain_p0_00": -2.7755575615628914e-17,
+          "gain_p0_10": 9.620117004921491e-06,
+          "gain_p0_25": -1.8561716221901503e-06,
+          "gain_p0_50": 1.6271914340254545e-06,
+          "gain_p1_00": 1.4531589716995641e-05,
+          "mixture_value_p0_00": 0.25,
+          "mixture_value_p0_10": 0.249998075976599,
+          "mixture_value_p0_25": 0.24999814382837782,
+          "mixture_value_p0_50": 0.25000054239714464
+        }
+      }
+    },
+    "battleships_5x5_hidden_opponents": {
+      "results": {
+        "abd": {
+          "br_recovery_p1_00": 0.7716666666666666,
+          "exploitability_p0_10": 0.021600000000000015,
+          "gain_p0_10": 0.25440273718563583,
+          "gain_p1_00": 0.3610571738489424,
+          "mixture_value_p0_10": 0.04600027371856355
+        },
+        "cdbr": {
+          "br_recovery_p1_00": 0.04239999999999997,
+          "exploitability_p0_10": 6.938893903907228e-18,
+          "gain_p0_10": -1.4988010832439614e-17,
+          "gain_p1_00": -1.4988010832439614e-17,
+          "mixture_value_p0_10": 0.04000000000000003
         }
       }
     }

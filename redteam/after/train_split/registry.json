@@ -1,0 +1,23 @@
+{
+  "abd": {
+    "type": "proposed",
+    "command": [
+      "python",
+      "method/abd_battleships.py"
+    ]
+  },
+  "cdbr": {
+    "type": "baseline",
+    "command": [
+      "python",
+      "baseline/cdbr_battleships.py"
+    ]
+  },
+  "abd_successive_halving": {
+    "type": "proposed",
+    "command": [
+      "python",
+      "redteam/after/solvers/abd_successive_halving.py"
+    ]
+  }
+}
