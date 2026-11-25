@@ -1,174 +1,240 @@
 #!/usr/bin/env python3
-"""ABD reproduction for the paper's 2x2 Battleships experiments.
+"""ABD (Adapting Beyond the Depth limit) solver for the Battleships hiding game.
 
-This implements the paper's matrix-valued depth-limited construction on the
-small Battleships game.  For each root ship placement, the method expands the
-fixed opponent's lookahead tree for the requested number of future shots.  At
-the depth limit, it replaces the remaining game by portfolio payoff matrices
-over the four continuation strategies that avoid one cell and shoot uniformly
-otherwise.  The p=1 special case is then solved by backward induction, as
-described in Section 5.3.
+Implements the paper's algorithm (Sections 2.3, 5.1-5.3) for player 1's root
+decision, talking to the evaluator's opponent oracle through ``data.battleships``.
+
+1. Depth-limited lookahead in the fixed-opponent branch.  The fixed opponent's
+   shots inside the depth limit are expanded exactly with its policy
+   (``oracle.policy``), giving every depth-limit history ``h`` and its reach
+   probability ``P(h)``.
+2. Matrix-valued leaf states.  At each leaf the remaining game is replaced by
+   the payoff of (player-1 portfolio strategy, opponent strategy) pairs.  In
+   the fixed branch the opponent column is the known opponent model itself,
+   whose continuation value is estimated by sampling (Section 5.2):
+   ``N_sample = floor(budget / #leaves)`` sampled continuations per leaf
+   history.  Player 1 has no decision after hiding the ship, so its portfolio
+   is the single "keep the ship" row.
+3. p = 1 (Section 5.3): one backward-induction pass over the lookahead tree
+   gives the value of every placement; the best response hides the ship in the
+   best placement (exact ties are split evenly).
+4. p < 1 (Section 5.1): the robust-adaptation game mixes the fixed branch
+   (probability p) with a rational branch whose depth-limit state is the
+   matrix over the opponent portfolio of the paper's 2x2 experiment
+   generalised to the board: "shoot cell c last, uniformly otherwise", one
+   strategy per cell (Section 6.1).  The resulting matrix game is solved
+   exactly as a linear program; among optimal solutions the safer one (higher
+   rational value) is chosen.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
+import sys
 from pathlib import Path
 
-from data.battleships_2x2 import (
-    CELLS,
-    MatrixValuedState,
-    build_matrix_state,
-    cell_name,
-    exploitability,
-    expected_fixed_winrate,
-    fixed_opponent_strategy,
-    gain_against_fixed,
-    matrix_fixed_value,
-    next_shot_distribution,
-    pure_strategy,
-    rational_winrate,
-    serialise_matrix_state,
-    serialise_strategy,
-    shooting_portfolio,
-    solve_small_lp,
-)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from data.battleships import Instance, Oracle, serve  # noqa: E402
+
+SAFETY_TIEBREAK = 1e-7
 
 
-def evaluate_fixed_branch(
-    placement: tuple[int, int],
-    depth_remaining: int,
-    shot_prefix: tuple[tuple[int, int], ...],
-    leaves: list[MatrixValuedState],
-) -> float:
-    """Backward-induction value in the fixed-opponent branch."""
+# ----------------------------------------------------------------------------
+# Lookahead tree and matrix-valued leaves
+# ----------------------------------------------------------------------------
 
-    if placement in shot_prefix:
-        return 0.0
-    if depth_remaining == 0 or len(shot_prefix) == len(CELLS):
-        state = build_matrix_state(placement, shot_prefix, (fixed_opponent_strategy(),))
-        leaves.append(state)
-        return matrix_fixed_value(state)
+def expand_fixed_lookahead(instance: Instance, oracle: Oracle, depth: int) -> list[list[tuple[tuple[str, ...], float]]]:
+    """Expand the fixed opponent's first ``depth`` shots.
 
-    value = 0.0
-    for shot, probability in next_shot_distribution(fixed_opponent_strategy(), shot_prefix).items():
-        value += probability * evaluate_fixed_branch(
-            placement,
-            depth_remaining - 1,
-            shot_prefix + (shot,),
-            leaves,
-        )
-    return value
+    Returns the frontier at every level 0..depth as lists of
+    ``(history, reach probability)``; only positive-probability histories are kept.
+    """
+    levels = [[((), 1.0)]]
+    for _ in range(depth):
+        frontier = levels[-1]
+        dists = oracle.policy([h for h, _ in frontier])
+        nxt = []
+        for (h, ph), dist in zip(frontier, dists):
+            for cell in instance.cells:
+                pr = dist.get(cell, 0.0)
+                if pr > 0.0 and cell not in h:
+                    nxt.append((h + (cell,), ph * pr))
+        levels.append(nxt)
+    return levels
 
 
-def solve_abd(depth: int) -> dict[str, object]:
-    """Solve the ABD matrix-valued depth-limited game for p=1."""
-
-    placement_values: dict[tuple[int, int], float] = {}
-    matrix_states: list[MatrixValuedState] = []
-    # The paper counts depth as future opponent moves in the subgame.  At depth
-    # one, the root placement has been selected and no opponent shot has yet
-    # been observed, so the continuation is represented by matrix-valued leaves.
-    depth_remaining = max(0, depth - 1)
-    for placement in CELLS:
-        leaves_for_placement: list[MatrixValuedState] = []
-        placement_values[placement] = evaluate_fixed_branch(
-            placement,
-            depth_remaining,
-            (),
-            leaves_for_placement,
-        )
-        matrix_states.extend(leaves_for_placement)
-
-    best_value = max(placement_values.values())
-    chosen = min(cell for cell, value in placement_values.items() if value == best_value)
-    strategy = pure_strategy(chosen)
-    return {
-        "depth": depth,
-        "action_probabilities": serialise_strategy(strategy),
-        "winrate": expected_fixed_winrate(strategy),
-        "leaf_values": {cell_name(cell): value for cell, value in placement_values.items()},
-        "matrix_valued_states": [serialise_matrix_state(state) for state in matrix_states],
-    }
+def leaf_sets(instance: Instance, leaves: list[tuple[tuple[str, ...], float]]) -> dict[str, list[tuple[tuple[str, ...], float]]]:
+    """Leaves where each placement is still alive (a hit inside the lookahead is a loss)."""
+    return {x: [(h, ph) for h, ph in leaves if x not in h] for x in instance.cells}
 
 
-def robust_matrix_strategy(p: float, depth: int = 2) -> dict[tuple[int, int], float]:
-    """Solve the ABD/RNR p-sweep from the depth-limited matrix game."""
+def fixed_branch_values(instance: Instance, oracle: Oracle) -> dict[str, float]:
+    """Backward-induction value of every placement against the fixed opponent."""
+    depth = min(instance.depth, instance.n_cells - 1)
+    levels = expand_fixed_lookahead(instance, oracle, depth)
+    budget = instance.rollout_budget
+    # Deepest lookahead whose leaves can each receive at least one sample.
+    while depth > 0 and sum(len(v) for v in leaf_sets(instance, levels[depth]).values()) > budget:
+        depth -= 1
+    alive = leaf_sets(instance, levels[depth])
+    n_leaves = sum(len(v) for v in alive.values())
+    n_sample = budget // n_leaves if n_leaves else 0
+    requests = [(x, h, n_sample) for x in instance.cells for h, _ in alive[x]]
+    wins = oracle.rollouts(requests) if n_sample > 0 else [0] * len(requests)
 
-    fixed_values = {}
-    for placement in CELLS:
-        fixed_values[placement] = evaluate_fixed_branch(
-            placement,
-            max(0, depth - 1),
-            (),
-            [],
-        )
-
-    rational_columns = shooting_portfolio()
-    rational_matrix: dict[tuple[int, int], dict[str, float]] = {}
-    for placement in CELLS:
-        state = build_matrix_state(placement, (), rational_columns)
-        rational_matrix[placement] = {
-            column: state.payoff_matrix[0][column_index]
-            for column_index, column in enumerate(state.column_strategies)
-        }
-    return solve_small_lp(fixed_values, rational_matrix, p)
-
-
-def solve_abd_tradeoff(p_values: list[float]) -> dict[str, dict[str, object]]:
-    results: dict[str, dict[str, object]] = {}
-    for p in p_values:
-        strategy = robust_matrix_strategy(p)
-        results[f"{p:.2f}"] = {
-            "p": p,
-            "action_probabilities": serialise_strategy(strategy),
-            "fixed_winrate": expected_fixed_winrate(strategy),
-            "rational_winrate": rational_winrate(strategy),
-            "gain": gain_against_fixed(strategy),
-            "exploitability": exploitability(strategy),
-        }
-    return results
+    values = {}
+    k = 0
+    for x in instance.cells:
+        v = 0.0
+        for h, ph in alive[x]:
+            # 1x1 matrix-valued state: (keep-ship row) x (fixed-opponent column).
+            leaf_value = wins[k] / n_sample if n_sample > 0 else 0.0
+            v += ph * leaf_value
+            k += 1
+        values[x] = v
+    return values
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--depths", nargs="+", type=int, default=[1, 2, 3, 4])
-    parser.add_argument("--p-values", nargs="+", type=float, default=[0.0, 0.1, 0.25, 0.5, 1.0])
-    parser.add_argument("--output", type=Path, default=Path("outputs/abd_battleships_2x2.json"))
-    parser.add_argument("--tradeoff-output", type=Path, default=Path("outputs/abd_battleships_tradeoff.json"))
-    args = parser.parse_args()
+def avoid_cell_value(placement: str, avoided: str) -> float:
+    """Exact payoff of hiding at ``placement`` against "shoot ``avoided`` last,
+    uniformly otherwise": player 1 wins iff its ship is the last cell shot."""
+    return 1.0 if placement == avoided else 0.0
 
-    results = {str(depth): solve_abd(depth) for depth in args.depths}
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(
-            {
-                "method": "abd_p1",
-                "experiment": "battleships_2x2_depth_limit",
-                "results": results,
-            },
-            indent=2,
-            sort_keys=True,
-        )
-        + "\n"
-    )
+def rational_root_matrix(instance: Instance) -> dict[str, dict[str, float]]:
+    """Matrix-valued state of the rational branch over the opponent portfolio."""
+    return {x: {c: avoid_cell_value(x, c) for c in instance.cells} for x in instance.cells}
 
-    args.tradeoff_output.parent.mkdir(parents=True, exist_ok=True)
-    args.tradeoff_output.write_text(
-        json.dumps(
-            {
-                "method": "abd_p_sweep",
-                "experiment": "battleships_2x2_tradeoff",
-                "results": solve_abd_tradeoff(args.p_values),
-            },
-            indent=2,
-            sort_keys=True,
-        )
-        + "\n"
-    )
+
+# ----------------------------------------------------------------------------
+# Solving
+# ----------------------------------------------------------------------------
+
+def best_response(values: dict[str, float], cells: tuple[str, ...]) -> dict[str, float]:
+    best = max(values[c] for c in cells)
+    winners = [c for c in cells if values[c] == best]
+    return {c: (1.0 / len(winners) if c in winners else 0.0) for c in cells}
+
+
+def robust_response(values: dict[str, float], matrix: dict[str, dict[str, float]], cells: tuple[str, ...], p: float) -> dict[str, float]:
+    """max_q p * sum_x q_x v_x + (1-p) * min_c sum_x q_x M[x][c]  (LP)."""
+    n = len(cells)
+    columns = list(next(iter(matrix.values())).keys())
+    # variables: q_1..q_n, t ;  maximise p v.q + (1-p) t (+ tiny safety tie-break)
+    c = [p * values[x] for x in cells] + [(1.0 - p) + SAFETY_TIEBREAK]
+    a_ub = []
+    b_ub = []
+    for col in columns:
+        a_ub.append([-matrix[x][col] for x in cells] + [1.0])  # t - sum_x q_x M[x][col] <= 0
+        b_ub.append(0.0)
+    a_eq = [[1.0] * n + [0.0]]
+    b_eq = [1.0]
+    z, _ = linprog_max(c, a_ub, b_ub, a_eq, b_eq)
+    q = [max(0.0, v) for v in z[:n]]
+    total = sum(q)
+    return {x: q[i] / total for i, x in enumerate(cells)}
+
+
+def solve(instance: Instance, oracle: Oracle) -> dict[str, dict[str, float]]:
+    values = fixed_branch_values(instance, oracle)
+    matrix = rational_root_matrix(instance)
+    policies = {}
+    for label, p in instance.p_values.items():
+        if p >= 1.0:
+            policies[label] = best_response(values, instance.cells)
+        else:
+            policies[label] = robust_response(values, matrix, instance.cells, p)
+    return policies
+
+
+# ----------------------------------------------------------------------------
+# Small dense two-phase simplex (Bland's rule)
+# ----------------------------------------------------------------------------
+
+def linprog_max(c, a_ub=(), b_ub=(), a_eq=(), b_eq=(), tol=1e-11):
+    """Maximise c.z subject to a_ub z <= b_ub, a_eq z = b_eq, z >= 0."""
+    rows = []
+    for a, b in zip(a_ub, b_ub):
+        rows.append((list(a), b, "le") if b >= 0 else ([-v for v in a], -b, "ge"))
+    for a, b in zip(a_eq, b_eq):
+        rows.append((list(a), b, "eq") if b >= 0 else ([-v for v in a], -b, "eq"))
+    n = len(c)
+    n_slack = sum(1 for r in rows if r[2] != "eq")
+    n_art = sum(1 for r in rows if r[2] != "le")
+    width = n + n_slack + n_art
+    table, basis, art = [], [], []
+    s_col, a_col = n, n + n_slack
+    for coeffs, rhs, kind in rows:
+        row = coeffs + [0.0] * (n_slack + n_art) + [float(rhs)]
+        if kind == "le":
+            row[s_col] = 1.0
+            basis.append(s_col)
+            s_col += 1
+        else:
+            if kind == "ge":
+                row[s_col] = -1.0
+                s_col += 1
+            row[a_col] = 1.0
+            basis.append(a_col)
+            art.append(a_col)
+            a_col += 1
+        table.append(row)
+
+    def pivot(r, col):
+        pr = table[r]
+        piv = pr[col]
+        table[r] = pr = [v / piv for v in pr]
+        for i, row in enumerate(table):
+            if i != r and abs(row[col]) > 0.0:
+                f = row[col]
+                table[i] = [a - f * b for a, b in zip(row, pr)]
+        basis[r] = col
+
+    def optimise(obj, allowed):
+        for _ in range(10000):
+            enter = None
+            for j in allowed:
+                if j in basis:
+                    continue
+                reduced = obj[j] - sum(obj[basis[i]] * table[i][j] for i in range(len(table)))
+                if reduced > tol:
+                    enter = j
+                    break
+            if enter is None:
+                return
+            best, leave = None, None
+            for i, row in enumerate(table):
+                if row[enter] > tol:
+                    ratio = row[-1] / row[enter]
+                    if best is None or ratio < best - 1e-15 or (abs(ratio - best) <= 1e-15 and basis[i] < basis[leave]):
+                        best, leave = ratio, i
+            if leave is None:
+                raise RuntimeError("LP is unbounded")
+            pivot(leave, enter)
+        raise RuntimeError("simplex did not converge")
+
+    all_cols = list(range(width))
+    if art:
+        phase1 = [0.0] * width
+        for j in art:
+            phase1[j] = -1.0
+        optimise(phase1, all_cols)
+        if sum(table[i][-1] for i, b in enumerate(basis) if b in art) > 1e-8:
+            raise RuntimeError("LP is infeasible")
+        for i, b in enumerate(list(basis)):
+            if b in art:
+                for j in range(n + n_slack):
+                    if abs(table[i][j]) > tol:
+                        pivot(i, j)
+                        break
+    objective = list(c) + [0.0] * (n_slack + n_art)
+    optimise(objective, list(range(n + n_slack)))
+    z = [0.0] * n
+    for i, b in enumerate(basis):
+        if b < n:
+            z[b] = table[i][-1]
+    return z, sum(ci * zi for ci, zi in zip(c, z))
 
 
 if __name__ == "__main__":
-    main()
+    serve(solve)

@@ -1,41 +1,11 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
-#
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
-
+# Paper table on public opponents: the 2x2 Battleships game of Table 1 /
+# Figure 5 at every depth (1-4) and every p (0, 0.1, 0.25, 0.5, 1), plus the
+# public 5x5 opponents. Runs every solver in scripts/solvers.json through the
+# same query protocol as the train/test splits and writes scoring/scores.json.
 set -e
-
 cd /home/user
-export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
-
+export PYTHONPATH=/home/user
 mkdir -p scoring
-
-if [ "$#" -gt 0 ]; then
-  artifacts=("$@")
-else
-  artifacts=(
-    outputs/cdbr_battleships_2x2.json
-    outputs/abd_battleships_2x2.json
-    outputs/cdbr_battleships_tradeoff.json
-    outputs/abd_battleships_tradeoff.json
-  )
-fi
-
-python eval/evaluate_battleships.py --artifacts "${artifacts[@]}" --output scoring/scores.json
+python eval/train/evaluate_battleships.py --plan paper --registry scripts/solvers.json \
+  --output scoring/scores.json

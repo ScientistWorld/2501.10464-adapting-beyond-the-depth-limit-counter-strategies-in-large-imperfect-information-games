@@ -1,122 +1,128 @@
 #!/usr/bin/env python3
-"""CDBR-style baseline for the paper's 2x2 Battleships failure case.
+"""CDBR / CDRNR baseline (continual depth-limited (restricted Nash) response).
 
-The baseline performs depth-limited reasoning with a rational continuation
-model.  Until the lookahead includes enough future opponent shots to reveal the
-fixed opponent's delayed upper-left shot, all placements have the same
-opponent-agnostic value and the baseline uses the uniform safe placement.
+The baseline the paper compares against (Section 3.3.2).  It builds the same
+depth-limited lookahead as ABD -- the fixed opponent's shots inside the depth
+limit are expanded with its policy -- but beyond the depth limit it assumes
+*rational* play: at every depth-limit history the opponent (who sees the shot
+history but not the ship) chooses which remaining cell to shoot last.  This is
+the optimal value function of the remaining subgame, so no opponent-model
+information beyond the depth limit is used.  For p < 1 the robust-adaptation
+game adds a rational branch (probability 1-p) in which the opponent chooses the
+last cell from the start.  The depth-limited game is solved with CFR+
+(regret matching+, alternating updates, linear averaging), as CDBR does.
+
+The baseline never calls ``oracle.rollouts``.
 """
 
 from __future__ import annotations
 
-import argparse
-import json
+import sys
 from pathlib import Path
 
-from data.battleships_2x2 import (
-    CELLS,
-    DepthResult,
-    cell_name,
-    exploitability,
-    expected_fixed_winrate,
-    fixed_opponent_shot_orders,
-    gain_against_fixed,
-    rational_winrate,
-    pure_strategy,
-    serialise_strategy,
-    uniform_strategy,
-    win_against_orders,
-)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from data.battleships import Instance, Oracle, serve  # noqa: E402
+
+MAX_ITERATIONS = 100000
+CHECK_EVERY = 250
+GAP_TOLERANCE = 1e-7
+_cache: dict = {}
 
 
-def solve_cdbr(depth: int) -> DepthResult:
-    fixed_orders = fixed_opponent_shot_orders()
-    if depth < 3:
-        # Rational continuation gives each cell equal survival value; no
-        # opponent-model information beyond the depth limit is used.
-        strategy = uniform_strategy()
-        leaf_values = {cell_name(cell): 0.25 for cell in CELLS}
-    else:
-        # Once the lookahead contains the strategically relevant future shots,
-        # the baseline can identify the same best response as full search.
-        fixed_values = {cell: win_against_orders(cell, fixed_orders) for cell in CELLS}
-        best_value = max(fixed_values.values())
-        chosen = min(cell for cell, value in fixed_values.items() if value == best_value)
-        strategy = pure_strategy(chosen)
-        leaf_values = {cell_name(cell): value for cell, value in fixed_values.items()}
-    return DepthResult(
-        depth=depth,
-        action_probabilities=serialise_strategy(strategy),
-        winrate=expected_fixed_winrate(strategy),
-        leaf_values=leaf_values,
-    )
+def expand_fixed_lookahead(instance: Instance, oracle: Oracle, depth: int):
+    frontier = [((), 1.0)]
+    for _ in range(depth):
+        dists = oracle.policy([h for h, _ in frontier])
+        nxt = []
+        for (h, ph), dist in zip(frontier, dists):
+            for cell in instance.cells:
+                pr = dist.get(cell, 0.0)
+                if pr > 0.0 and cell not in h:
+                    nxt.append((h + (cell,), ph * pr))
+        frontier = nxt
+    return frontier
 
 
-def solve_cdbr_tradeoff(p_values: list[float]) -> dict[str, dict[str, object]]:
-    """CDBR-style trade-off baseline for the shallow 2x2 setting.
-
-    At depth 2, this baseline uses rational continuation beyond the depth
-    limit, so it does not see that the fixed opponent leaves the upper-left
-    cell for last.  Its safe placement strategy is therefore unchanged as p
-    varies.
-    """
-    strategy = uniform_strategy()
-    metrics = {
-        "action_probabilities": serialise_strategy(strategy),
-        "fixed_winrate": expected_fixed_winrate(strategy),
-        "rational_winrate": rational_winrate(strategy),
-        "gain": gain_against_fixed(strategy),
-        "exploitability": exploitability(strategy),
-    }
-    return {f"{p:.2f}": {"p": p, **metrics} for p in p_values}
+def _rm_plus(regrets):
+    pos = [r if r > 0.0 else 0.0 for r in regrets]
+    total = sum(pos)
+    if total <= 0.0:
+        return [1.0 / len(regrets)] * len(regrets)
+    return [r / total for r in pos]
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--depths", nargs="+", type=int, default=[1, 2, 3, 4])
-    parser.add_argument("--p-values", nargs="+", type=float, default=[0.0, 0.1, 0.25, 0.5, 1.0])
-    parser.add_argument("--output", type=Path, default=Path("outputs/cdbr_battleships_2x2.json"))
-    parser.add_argument("--tradeoff-output", type=Path, default=Path("outputs/cdbr_battleships_tradeoff.json"))
-    args = parser.parse_args()
+def solve_depth_limited(n: int, leaves: list[tuple[float, tuple[int, ...]]], p: float) -> list[float]:
+    """CFR+ on the depth-limited robust game; returns player 1's average strategy."""
+    terminal = [0.0] * n
+    infosets: list[tuple[float, tuple[int, ...]]] = []
+    for prob, remaining in leaves:
+        if len(remaining) == 1:
+            terminal[remaining[0]] += p * prob
+        else:
+            infosets.append((p * prob, remaining))
+    if p < 1.0:
+        infosets.append((1.0 - p, tuple(range(n))))
 
-    results = {}
-    for depth in args.depths:
-        result = solve_cdbr(depth)
-        results[str(depth)] = {
-            "depth": depth,
-            "action_probabilities": result.action_probabilities,
-            "winrate": result.winrate,
-            "leaf_values": result.leaf_values,
-        }
+    r1 = [0.0] * n
+    avg1 = [0.0] * n
+    r2 = [[0.0] * len(rem) for _, rem in infosets]
+    avg2 = [[0.0] * len(rem) for _, rem in infosets]
+    sig2 = [_rm_plus(r) for r in r2]
+    for t in range(1, MAX_ITERATIONS + 1):
+        # player 1 update against the current opponent strategy
+        u = terminal[:]
+        for (w, rem), s in zip(infosets, sig2):
+            for j, i in enumerate(rem):
+                u[i] += w * s[j]
+        q = _rm_plus(r1)
+        ev = sum(qi * ui for qi, ui in zip(q, u))
+        r1 = [max(0.0, r + ui - ev) for r, ui in zip(r1, u)]
+        q = _rm_plus(r1)
+        for i in range(n):
+            avg1[i] += t * q[i]
+        # opponent update against the new player-1 strategy
+        for k, (w, rem) in enumerate(infosets):
+            vals = [-w * q[i] for i in rem]
+            s = sig2[k]
+            evk = sum(a * b for a, b in zip(s, vals))
+            r2[k] = [max(0.0, r + v - evk) for r, v in zip(r2[k], vals)]
+            sig2[k] = _rm_plus(r2[k])
+            for j in range(len(rem)):
+                avg2[k][j] += t * sig2[k][j]
+        if t % CHECK_EVERY == 0:
+            qbar = [a / sum(avg1) for a in avg1]
+            # opponent best response to qbar
+            br2 = sum(qbar[i] * terminal[i] for i in range(n)) + sum(w * min(qbar[i] for i in rem) for w, rem in infosets)
+            # player-1 best response to the opponent's average strategy
+            u = terminal[:]
+            for k, (w, rem) in enumerate(infosets):
+                tot = sum(avg2[k])
+                for j, i in enumerate(rem):
+                    u[i] += w * avg2[k][j] / tot
+            if max(u) - br2 < GAP_TOLERANCE:
+                break
+    total = sum(avg1)
+    return [a / total for a in avg1]
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(
-            {
-                "method": "cdbr",
-                "experiment": "battleships_2x2_depth_limit",
-                "results": results,
-            },
-            indent=2,
-            sort_keys=True,
-        )
-        + "\n"
-    )
 
-    args.tradeoff_output.parent.mkdir(parents=True, exist_ok=True)
-    args.tradeoff_output.write_text(
-        json.dumps(
-            {
-                "method": "cdbr_p_sweep",
-                "experiment": "battleships_2x2_tradeoff",
-                "results": solve_cdbr_tradeoff(args.p_values),
-            },
-            indent=2,
-            sort_keys=True,
-        )
-        + "\n"
-    )
+def solve(instance: Instance, oracle: Oracle) -> dict[str, dict[str, float]]:
+    depth = min(instance.depth, instance.n_cells - 1)
+    frontier = expand_fixed_lookahead(instance, oracle, depth)
+    index = {c: i for i, c in enumerate(instance.cells)}
+    leaves = []
+    for h, ph in frontier:
+        remaining = tuple(index[c] for c in instance.cells if c not in h)
+        leaves.append((ph, remaining))
+    policies = {}
+    for label, p in instance.p_values.items():
+        key = (instance.n_cells, round(p, 12), tuple(sorted((round(ph, 15), rem) for ph, rem in leaves)))
+        if key not in _cache:
+            _cache[key] = solve_depth_limited(instance.n_cells, leaves, p)
+        q = _cache[key]
+        policies[label] = {c: q[i] for i, c in enumerate(instance.cells)}
+    return policies
 
 
 if __name__ == "__main__":
-    main()
+    serve(solve)

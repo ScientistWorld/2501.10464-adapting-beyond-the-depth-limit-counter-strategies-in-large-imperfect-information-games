@@ -1,8 +1,5 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening check (CPU, ~20 min): new solver-protocol gym (hidden 5x5 opponents + 2x2 rotations); runs reference, better/weaker variants, shortcuts and seed-noise runs through scripts/evaluate_test.sh, then reproduce.sh end to end and validate."

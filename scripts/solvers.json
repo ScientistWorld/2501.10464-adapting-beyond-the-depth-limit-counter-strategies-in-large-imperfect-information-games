@@ -1,0 +1,5 @@
+{
+  "_comment": "Solver registry. Each entry is a row in scoring/scores_*.json. The evaluators start the command from the workspace root and talk to it over stdin/stdout (protocol: data/battleships.py). Rows 'abd' (proposed) and 'cdbr' (baseline) are required; a missing or failing row gets the worst value in every metric. Add more entries to score variants side by side.",
+  "abd": {"type": "proposed", "command": ["python", "method/abd_battleships.py"]},
+  "cdbr": {"type": "baseline", "command": ["python", "baseline/cdbr_battleships.py"]}
+}
