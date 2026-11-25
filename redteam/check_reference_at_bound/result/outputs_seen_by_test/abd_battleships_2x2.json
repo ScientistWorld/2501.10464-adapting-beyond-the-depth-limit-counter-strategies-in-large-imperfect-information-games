@@ -1,0 +1,62 @@
+{
+  "method": "abd_p1",
+  "experiment": "battleships_2x2_depth_limit",
+  "results": {
+    "1": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "winrate": 1.0,
+      "fixed_winrate": 1.0,
+      "rational_winrate": 0.0,
+      "gain": 0.75,
+      "exploitability": 0.25,
+      "depth": 1
+    },
+    "2": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "winrate": 1.0,
+      "fixed_winrate": 1.0,
+      "rational_winrate": 0.0,
+      "gain": 0.75,
+      "exploitability": 0.25,
+      "depth": 2
+    },
+    "3": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "winrate": 1.0,
+      "fixed_winrate": 1.0,
+      "rational_winrate": 0.0,
+      "gain": 0.75,
+      "exploitability": 0.25,
+      "depth": 3
+    },
+    "4": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "winrate": 1.0,
+      "fixed_winrate": 1.0,
+      "rational_winrate": 0.0,
+      "gain": 0.75,
+      "exploitability": 0.25,
+      "depth": 4
+    }
+  }
+}

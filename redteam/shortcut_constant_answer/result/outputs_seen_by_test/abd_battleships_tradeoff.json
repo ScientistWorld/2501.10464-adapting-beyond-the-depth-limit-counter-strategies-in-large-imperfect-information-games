@@ -1,0 +1,71 @@
+{
+  "experiment": "battleships_2x2_tradeoff",
+  "method": "abd_p_sweep",
+  "results": {
+    "0.00": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "exploitability": 0.25,
+      "fixed_winrate": 1.0,
+      "gain": 0.75,
+      "p": 0.0,
+      "rational_winrate": 0.0
+    },
+    "0.10": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "exploitability": 0.25,
+      "fixed_winrate": 1.0,
+      "gain": 0.75,
+      "p": 0.1,
+      "rational_winrate": 0.0
+    },
+    "0.25": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "exploitability": 0.25,
+      "fixed_winrate": 1.0,
+      "gain": 0.75,
+      "p": 0.25,
+      "rational_winrate": 0.0
+    },
+    "0.50": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "exploitability": 0.25,
+      "fixed_winrate": 1.0,
+      "gain": 0.75,
+      "p": 0.5,
+      "rational_winrate": 0.0
+    },
+    "1.00": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "exploitability": 0.25,
+      "fixed_winrate": 1.0,
+      "gain": 0.75,
+      "p": 1.0,
+      "rational_winrate": 0.0
+    }
+  }
+}

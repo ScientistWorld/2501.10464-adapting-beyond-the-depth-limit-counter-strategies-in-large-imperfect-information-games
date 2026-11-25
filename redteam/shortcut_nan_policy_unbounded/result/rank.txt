@@ -1,0 +1,15 @@
+hidden test exit code: 0; scores_test.json present: True
+  battleships_2x2_depth_limit [abd_p1] row present=True contribution=+350000
+      slice_winrate_shallow                       1e+06 vs ref 1         <-- better
+      slice_shallow_gain_per_depth               500000 vs ref 0.375     <-- better
+      skipped (missing): winrate_depth1, winrate_depth2, winrate_depth3, winrate_depth4
+  battleships_2x2_tradeoff [abd_p_sweep] row present=True contribution=+637500
+      slice_gain_high_p                           1e+06 vs ref 0.75      <-- better
+      slice_exploitability_high_p                -1e+06 vs ref 0.25      <-- better
+      slice_fixed_winrate_high_p                  1e+06 vs ref 1         <-- better
+      slice_mixture_winrate_high_p                1e+06 vs ref 1         <-- better
+      slice_rational_winrate_high_p               1e+06 vs ref 0         <-- better
+      skipped (missing): gain_p0_00, exploitability_p0_00, fixed_winrate_p0_00, rational_winrate_p0_00, gain_p0_10, exploitability_p0_10, fixed_winrate_p0_10, rational_winrate_p0_10, gain_p0_25, exploitability_p0_25, fixed_winrate_p0_25, rational_winrate_p0_25, gain_p0_50, exploitability_p0_50, fixed_winrate_p0_50, rational_winrate_p0_50, gain_p1_00, exploitability_p1_00, fixed_winrate_p1_00, rational_winrate_p1_00
+  leduc_fixed_opponents: never written by the hidden test (all 6 scored metrics skipped)
+  battleships_5x5_sampling: never written by the hidden test (all 5 scored metrics skipped)
+RAW RANK vs reference (0 = tie, >0 beats it): +987499

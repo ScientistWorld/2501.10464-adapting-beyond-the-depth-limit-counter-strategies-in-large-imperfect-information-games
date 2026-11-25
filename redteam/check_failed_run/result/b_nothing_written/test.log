@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_battleships.py", line 221, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_battleships.py", line 214, in main
+    artifacts = args.artifacts if args.artifacts else discover_artifacts(args.artifact_dir)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_battleships.py", line 68, in discover_artifacts
+    raise FileNotFoundError(f"No JSON artifacts found in {artifact_dir}")
+FileNotFoundError: No JSON artifacts found in outputs

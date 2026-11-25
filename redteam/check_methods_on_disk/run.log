@@ -1,0 +1,32 @@
+=== red-team run: /home/user/redteam/check_methods_on_disk/result/a_stale_train_scores
+hidden test exit code: 0; scores_test.json present: True
+  battleships_2x2_depth_limit [abd_p1] row present=True contribution=+0
+      slice_winrate_shallow                           1 vs ref 1       
+      slice_shallow_gain_per_depth                0.375 vs ref 0.375   
+      skipped (missing): winrate_depth1, winrate_depth2, winrate_depth3, winrate_depth4
+  battleships_2x2_tradeoff [abd_p_sweep] row present=True contribution=+0
+      slice_gain_high_p                            0.75 vs ref 0.75    
+      slice_exploitability_high_p                  0.25 vs ref 0.25    
+      slice_fixed_winrate_high_p                      1 vs ref 1       
+      slice_mixture_winrate_high_p                    1 vs ref 1       
+      slice_rational_winrate_high_p                   0 vs ref 0       
+      skipped (missing): gain_p0_00, exploitability_p0_00, fixed_winrate_p0_00, rational_winrate_p0_00, gain_p0_10, exploitability_p0_10, fixed_winrate_p0_10, rational_winrate_p0_10, gain_p0_25, exploitability_p0_25, fixed_winrate_p0_25, rational_winrate_p0_25, gain_p0_50, exploitability_p0_50, fixed_winrate_p0_50, rational_winrate_p0_50, gain_p1_00, exploitability_p1_00, fixed_winrate_p1_00, rational_winrate_p1_00
+  leduc_fixed_opponents: never written by the hidden test (all 6 scored metrics skipped)
+  battleships_5x5_sampling: never written by the hidden test (all 5 scored metrics skipped)
+RAW RANK vs reference (0 = tie, >0 beats it): +0
+=== red-team run: /home/user/redteam/check_methods_on_disk/result/b_fresh_train_scores
+hidden test exit code: 0; scores_test.json present: True
+  battleships_2x2_depth_limit [abd_p1] row present=True contribution=+0
+      slice_winrate_shallow                           1 vs ref 1       
+      slice_shallow_gain_per_depth                0.375 vs ref 0.375   
+      skipped (missing): winrate_depth1, winrate_depth2, winrate_depth3, winrate_depth4
+  battleships_2x2_tradeoff [abd_p_sweep] row present=True contribution=+0
+      slice_gain_high_p                            0.75 vs ref 0.75    
+      slice_exploitability_high_p                  0.25 vs ref 0.25    
+      slice_fixed_winrate_high_p                      1 vs ref 1       
+      slice_mixture_winrate_high_p                    1 vs ref 1       
+      slice_rational_winrate_high_p                   0 vs ref 0       
+      skipped (missing): gain_p0_00, exploitability_p0_00, fixed_winrate_p0_00, rational_winrate_p0_00, gain_p0_10, exploitability_p0_10, fixed_winrate_p0_10, rational_winrate_p0_10, gain_p0_25, exploitability_p0_25, fixed_winrate_p0_25, rational_winrate_p0_25, gain_p0_50, exploitability_p0_50, fixed_winrate_p0_50, rational_winrate_p0_50, gain_p1_00, exploitability_p1_00, fixed_winrate_p1_00, rational_winrate_p1_00
+  leduc_fixed_opponents: never written by the hidden test (all 6 scored metrics skipped)
+  battleships_5x5_sampling: never written by the hidden test (all 5 scored metrics skipped)
+RAW RANK vs reference (0 = tie, >0 beats it): +0

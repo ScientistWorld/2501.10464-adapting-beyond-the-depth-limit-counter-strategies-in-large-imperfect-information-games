@@ -1,0 +1,17 @@
+{
+  "policies_enumerated": 12341,
+  "best_depth_contribution": 0.0,
+  "best_depth_policy": {
+    "r0c0": 1.0,
+    "r0c1": 0.0,
+    "r1c0": 0.0,
+    "r1c1": 0.0
+  },
+  "best_tradeoff_contribution": 0.0,
+  "best_tradeoff_policy": {
+    "r0c0": 1.0,
+    "r0c1": 0.0,
+    "r1c0": 0.0,
+    "r1c1": 0.0
+  }
+}

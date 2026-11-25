@@ -1,0 +1,993 @@
+{
+  "experiment": "battleships_2x2_depth_limit",
+  "method": "abd_p1",
+  "results": {
+    "1": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 1,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": []
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r0c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": []
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": []
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": []
+        }
+      ],
+      "winrate": 1.0
+    },
+    "2": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 2,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r0c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r0c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0"
+          ]
+        }
+      ],
+      "winrate": 1.0
+    },
+    "3": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 3,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1",
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1",
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0",
+            "r0c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0",
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1",
+            "r0c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1",
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r0c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0",
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r0c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1",
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1",
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1",
+            "r0c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1",
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          "placement": "r1c1",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0",
+            "r0c1"
+          ]
+        }
+      ],
+      "winrate": 1.0
+    },
+    "4": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 4,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1",
+            "r1c0",
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r0c1",
+            "r1c1",
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0",
+            "r0c1",
+            "r1c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c0",
+            "r1c1",
+            "r0c1"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1",
+            "r0c1",
+            "r1c0"
+          ]
+        },
+        {
+          "column_strategies": [
+            "avoid_r0c0"
+          ],
+          "payoff_matrix": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "placement": "r0c0",
+          "row_strategies": [
+            "avoid_r0c0",
+            "avoid_r0c1",
+            "avoid_r1c0",
+            "avoid_r1c1"
+          ],
+          "shot_prefix": [
+            "r1c1",
+            "r1c0",
+            "r0c1"
+          ]
+        }
+      ],
+      "winrate": 1.0
+    }
+  }
+}

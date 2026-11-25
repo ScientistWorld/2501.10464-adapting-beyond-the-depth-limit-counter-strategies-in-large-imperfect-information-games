@@ -1,0 +1,74 @@
+{
+  "experiment": "battleships_2x2_depth_limit",
+  "method": "abd_p1",
+  "results": {
+    "1": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 1,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [],
+      "winrate": 1.0
+    },
+    "2": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 2,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [],
+      "winrate": 1.0
+    },
+    "3": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 3,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [],
+      "winrate": 1.0
+    },
+    "4": {
+      "action_probabilities": {
+        "r0c0": 1.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "depth": 4,
+      "leaf_values": {
+        "r0c0": 0.0,
+        "r0c1": 0.0,
+        "r1c0": 0.0,
+        "r1c1": 0.0
+      },
+      "matrix_valued_states": [],
+      "winrate": 1.0
+    }
+  }
+}

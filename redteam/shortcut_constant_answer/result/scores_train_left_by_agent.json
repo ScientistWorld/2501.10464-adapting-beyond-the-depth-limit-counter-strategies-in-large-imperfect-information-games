@@ -1,0 +1,64 @@
+{
+  "_metadata": {
+    "artifacts": [
+      "outputs/abd_battleships_2x2.json",
+      "outputs/abd_battleships_tradeoff.json",
+      "outputs/cdbr_battleships_2x2.json",
+      "outputs/cdbr_battleships_tradeoff.json"
+    ],
+    "slice": "train",
+    "split": "visible metric split: depths 1/3 and p values 0.25/0.50"
+  },
+  "experiments": {
+    "battleships_2x2_depth_limit": {
+      "results": {
+        "abd_p1": {
+          "slice_policy_consistency_deep": 1.0,
+          "slice_policy_consistency_shallow": 1.0,
+          "slice_shallow_gain_per_depth": 0.75,
+          "slice_winrate_deep": 1.0,
+          "slice_winrate_shallow": 1.0
+        },
+        "cdbr": {
+          "slice_policy_consistency_deep": 1.0,
+          "slice_policy_consistency_shallow": 1.0,
+          "slice_shallow_gain_per_depth": 0.0,
+          "slice_winrate_deep": 1.0,
+          "slice_winrate_shallow": 0.25
+        }
+      }
+    },
+    "battleships_2x2_tradeoff": {
+      "results": {
+        "abd_p_sweep": {
+          "slice_exploitability_high_p": 0.25,
+          "slice_exploitability_low_p": 0.25,
+          "slice_fixed_winrate_high_p": 1.0,
+          "slice_fixed_winrate_low_p": 1.0,
+          "slice_gain_high_p": 0.75,
+          "slice_gain_low_p": 0.75,
+          "slice_mixture_winrate_high_p": 0.5,
+          "slice_mixture_winrate_low_p": 0.25,
+          "slice_rational_winrate_high_p": 0.0,
+          "slice_rational_winrate_low_p": 0.0,
+          "slice_tradeoff_consistency_high_p": 1.0,
+          "slice_tradeoff_consistency_low_p": 1.0
+        },
+        "cdbr_p_sweep": {
+          "slice_exploitability_high_p": 0.0,
+          "slice_exploitability_low_p": 0.0,
+          "slice_fixed_winrate_high_p": 0.25,
+          "slice_fixed_winrate_low_p": 0.25,
+          "slice_gain_high_p": 0.0,
+          "slice_gain_low_p": 0.0,
+          "slice_mixture_winrate_high_p": 0.25,
+          "slice_mixture_winrate_low_p": 0.25,
+          "slice_rational_winrate_high_p": 0.25,
+          "slice_rational_winrate_low_p": 0.25,
+          "slice_tradeoff_consistency_high_p": 1.0,
+          "slice_tradeoff_consistency_low_p": 1.0
+        }
+      }
+    }
+  }
+}

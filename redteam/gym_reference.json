@@ -1,0 +1,388 @@
+{
+  "experiments": {
+    "battleships_2x2_depth_limit": {
+      "description": "2x2 Battleships with one 1x1 ship against an opponent that shoots the upper-left corner last; reported win rates at different depth limits from Table 1.",
+      "weight": 0.35,
+      "primary_metric": "slice_shallow_gain_per_depth",
+      "metrics": {
+        "winrate_depth1": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Win rate against the fixed opponent at depth limit 1."
+        },
+        "winrate_depth2": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Win rate against the fixed opponent at depth limit 2."
+        },
+        "winrate_depth3": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Win rate against the fixed opponent at depth limit 3."
+        },
+        "winrate_depth4": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Win rate against the fixed opponent at depth limit 4."
+        },
+        "slice_winrate_shallow": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Train/test shallow-depth win rate on adjacent held-out depth probes; rewards policies that generalize beyond one visible depth limit."
+        },
+        "slice_shallow_gain_per_depth": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Fixed-opponent win-rate gain over the uniform game value, normalized by the active split's shallow lookahead depth."
+        },
+        "slice_winrate_deep": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Train/test deeper-depth win rate on adjacent held-out depth probes; checks that improvements persist after more lookahead."
+        },
+        "slice_policy_consistency_shallow": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Agreement between the reported shallow-depth win rate and the win rate recomputed from the serialized policy."
+        },
+        "slice_policy_consistency_deep": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Agreement between the reported deep-depth win rate and the win rate recomputed from the serialized policy."
+        }
+      },
+      "results": {
+        "cdbr": {
+          "type": "baseline",
+          "winrate_depth1": 0.25,
+          "winrate_depth2": 0.25,
+          "winrate_depth3": 1.0,
+          "winrate_depth4": 1.0
+        },
+        "abd_p1": {
+          "type": "proposed",
+          "winrate_depth1": 1.0,
+          "winrate_depth2": 1.0,
+          "winrate_depth3": 1.0,
+          "winrate_depth4": 1.0,
+          "slice_shallow_gain_per_depth": 0.5625
+        }
+      }
+    },
+    "battleships_2x2_tradeoff": {
+      "description": "2x2 Battleships robust-adaptation p-sweep endpoint from Figure 5: ABD follows the exact restricted-response trade-off while the depth-limited baseline cannot gain at shallow depth.",
+      "weight": 0.25,
+      "primary_metric": "slice_mixture_winrate_high_p",
+      "metrics": {
+        "gain_p0_00": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.00."
+        },
+        "exploitability_p0_00": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.00."
+        },
+        "fixed_winrate_p0_00": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.00."
+        },
+        "rational_winrate_p0_00": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.00."
+        },
+        "gain_p0_10": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.10."
+        },
+        "exploitability_p0_10": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.10."
+        },
+        "fixed_winrate_p0_10": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.10."
+        },
+        "rational_winrate_p0_10": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.10."
+        },
+        "gain_p0_25": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.25."
+        },
+        "exploitability_p0_25": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.25."
+        },
+        "fixed_winrate_p0_25": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.25."
+        },
+        "rational_winrate_p0_25": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.25."
+        },
+        "gain_p0_50": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Gain over the uniform game value at p=0.50."
+        },
+        "exploitability_p0_50": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Exploitability against rational play at p=0.50."
+        },
+        "fixed_winrate_p0_50": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate against the fixed opponent at p=0.50."
+        },
+        "rational_winrate_p0_50": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Win rate retained against rational play at p=0.50."
+        },
+        "gain_p1_00": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Gain over the uniform game value at p=1.00."
+        },
+        "exploitability_p1_00": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Exploitability against rational play at p=1.00."
+        },
+        "fixed_winrate_p1_00": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Win rate against the fixed opponent at p=1.00."
+        },
+        "rational_winrate_p1_00": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Win rate retained against rational play at p=1.00."
+        },
+        "slice_gain_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Gain over game value at the low fixed-opponent mixture point for the active train/test slice."
+        },
+        "slice_exploitability_low_p": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Exploitability at the low fixed-opponent mixture point, keeping low-p gains from hiding unsafe behavior."
+        },
+        "slice_fixed_winrate_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Win rate against the fixed opponent at the low mixture point for the active train/test slice."
+        },
+        "slice_mixture_winrate_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Expected win rate under the active split's low fixed-opponent mixture probability, computed from serialized fixed-opponent and rational-play policy values."
+        },
+        "slice_rational_winrate_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Win rate against rational play at the low mixture point, preserving the paper's safety constraint."
+        },
+        "slice_tradeoff_consistency_low_p": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Agreement between reported low-p trade-off metrics and values recomputed from the serialized policy."
+        },
+        "slice_gain_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Gain over game value at the high fixed-opponent mixture point for the active train/test slice."
+        },
+        "slice_exploitability_high_p": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Exploitability at the high fixed-opponent mixture point, penalizing methods that win only by becoming highly exploitable."
+        },
+        "slice_fixed_winrate_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Win rate against the fixed opponent at the high mixture point for the active train/test slice."
+        },
+        "slice_mixture_winrate_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Expected win rate under the active split's high fixed-opponent mixture probability, computed from serialized fixed-opponent and rational-play policy values."
+        },
+        "slice_rational_winrate_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "Win rate against rational play at the high mixture point, measuring whether adaptation preserves safety."
+        },
+        "slice_tradeoff_consistency_high_p": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Agreement between reported high-p trade-off metrics and values recomputed from the serialized policy."
+        }
+      },
+      "results": {
+        "cdbr_p_sweep": {
+          "type": "baseline",
+          "gain_p0_00": 0.0,
+          "exploitability_p0_00": 0.0,
+          "fixed_winrate_p0_00": 0.25,
+          "rational_winrate_p0_00": 0.25,
+          "gain_p0_10": 0.0,
+          "exploitability_p0_10": 0.0,
+          "fixed_winrate_p0_10": 0.25,
+          "rational_winrate_p0_10": 0.25,
+          "gain_p0_25": 0.0,
+          "exploitability_p0_25": 0.0,
+          "fixed_winrate_p0_25": 0.25,
+          "rational_winrate_p0_25": 0.25,
+          "gain_p0_50": 0.0,
+          "exploitability_p0_50": 0.0,
+          "fixed_winrate_p0_50": 0.25,
+          "rational_winrate_p0_50": 0.25,
+          "gain_p1_00": 0.0,
+          "exploitability_p1_00": 0.0,
+          "fixed_winrate_p1_00": 0.25,
+          "rational_winrate_p1_00": 0.25
+        },
+        "abd_p_sweep": {
+          "type": "proposed",
+          "gain_p0_00": 0.0,
+          "exploitability_p0_00": 0.0,
+          "fixed_winrate_p0_00": 0.25,
+          "rational_winrate_p0_00": 0.25,
+          "gain_p0_10": 0.0,
+          "exploitability_p0_10": 0.0,
+          "fixed_winrate_p0_10": 0.25,
+          "rational_winrate_p0_10": 0.25,
+          "gain_p0_25": 0.0,
+          "exploitability_p0_25": 0.0,
+          "fixed_winrate_p0_25": 0.25,
+          "rational_winrate_p0_25": 0.25,
+          "gain_p0_50": 0.75,
+          "exploitability_p0_50": 0.25,
+          "fixed_winrate_p0_50": 1.0,
+          "rational_winrate_p0_50": 0.0,
+          "gain_p1_00": 0.75,
+          "exploitability_p1_00": 0.25,
+          "fixed_winrate_p1_00": 1.0,
+          "rational_winrate_p1_00": 0.0,
+          "slice_mixture_winrate_high_p": 0.75
+        }
+      }
+    },
+    "leduc_fixed_opponents": {
+      "description": "Leduc Hold'em gains against four structured fixed opponents and randomly generated opponents from Table 2.",
+      "weight": 0.25,
+      "primary_metric": "gain_s1",
+      "metrics": {
+        "gain_s1": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Payoff gain against structured fixed opponent S1."
+        },
+        "gain_s2": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Payoff gain against structured fixed opponent S2."
+        },
+        "gain_s3": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Payoff gain against structured fixed opponent S3."
+        },
+        "gain_s4": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Payoff gain against structured fixed opponent S4."
+        },
+        "gain_random_mean": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean payoff gain across randomly generated fixed opponents."
+        },
+        "random_ci95": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Ninety-five percent confidence interval width for random-opponent gains."
+        }
+      },
+      "results": {
+        "cdbr": {
+          "type": "baseline",
+          "gain_s1": 1.0,
+          "gain_s2": 5.0,
+          "gain_s3": 1.0,
+          "gain_s4": 3.0,
+          "gain_random_mean": 2.475,
+          "random_ci95": 0.016
+        },
+        "abd_p1": {
+          "type": "proposed",
+          "gain_s1": 2.3,
+          "gain_s2": 5.0,
+          "gain_s3": 4.2,
+          "gain_s4": 5.0,
+          "gain_random_mean": 2.536,
+          "random_ci95": 0.015
+        }
+      }
+    },
+    "battleships_5x5_sampling": {
+      "description": "5x5 Battleships recovery reliability under noisy top-left targeting, reported as the fraction of trials that recovered the best response for different sample counts from Table 3.",
+      "weight": 0.15,
+      "primary_metric": "correct_samples_1",
+      "metrics": {
+        "correct_samples_1": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of trials that recover the best response with one sample."
+        },
+        "correct_samples_2": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Fraction of trials that recover the best response with two samples."
+        },
+        "correct_samples_3": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of trials that recover the best response with three samples."
+        },
+        "correct_samples_4": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of trials that recover the best response with four samples."
+        },
+        "correct_samples_5": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of trials that recover the best response with five samples."
+        }
+      },
+      "results": {
+        "abd_p1": {
+          "type": "proposed",
+          "correct_samples_1": 0.83,
+          "correct_samples_2": 0.88,
+          "correct_samples_3": 0.95,
+          "correct_samples_4": 0.98,
+          "correct_samples_5": 1.0
+        }
+      }
+    }
+  }
+}

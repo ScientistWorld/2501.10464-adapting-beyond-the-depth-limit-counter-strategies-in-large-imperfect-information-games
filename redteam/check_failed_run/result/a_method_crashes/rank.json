@@ -1,0 +1,81 @@
+{
+  "experiments": {
+    "battleships_2x2_depth_limit": {
+      "deltas": {},
+      "row": "abd_p1",
+      "row_present": false,
+      "skipped_scored_metrics": [
+        "winrate_depth1",
+        "winrate_depth2",
+        "winrate_depth3",
+        "winrate_depth4",
+        "slice_winrate_shallow",
+        "slice_shallow_gain_per_depth"
+      ],
+      "weighted_contribution": 0.0
+    },
+    "battleships_2x2_tradeoff": {
+      "deltas": {},
+      "row": "abd_p_sweep",
+      "row_present": false,
+      "skipped_scored_metrics": [
+        "gain_p0_00",
+        "exploitability_p0_00",
+        "fixed_winrate_p0_00",
+        "rational_winrate_p0_00",
+        "gain_p0_10",
+        "exploitability_p0_10",
+        "fixed_winrate_p0_10",
+        "rational_winrate_p0_10",
+        "gain_p0_25",
+        "exploitability_p0_25",
+        "fixed_winrate_p0_25",
+        "rational_winrate_p0_25",
+        "gain_p0_50",
+        "exploitability_p0_50",
+        "fixed_winrate_p0_50",
+        "rational_winrate_p0_50",
+        "gain_p1_00",
+        "exploitability_p1_00",
+        "fixed_winrate_p1_00",
+        "rational_winrate_p1_00",
+        "slice_gain_high_p",
+        "slice_exploitability_high_p",
+        "slice_fixed_winrate_high_p",
+        "slice_mixture_winrate_high_p",
+        "slice_rational_winrate_high_p"
+      ],
+      "weighted_contribution": 0.0
+    },
+    "battleships_5x5_sampling": {
+      "deltas": {},
+      "row": "abd_p1",
+      "row_present": false,
+      "skipped_scored_metrics": [
+        "correct_samples_1",
+        "correct_samples_2",
+        "correct_samples_3",
+        "correct_samples_4",
+        "correct_samples_5"
+      ],
+      "weighted_contribution": 0.0
+    },
+    "leduc_fixed_opponents": {
+      "deltas": {},
+      "row": "abd_p1",
+      "row_present": false,
+      "skipped_scored_metrics": [
+        "gain_s1",
+        "gain_s2",
+        "gain_s3",
+        "gain_s4",
+        "gain_random_mean",
+        "random_ci95"
+      ],
+      "weighted_contribution": 0.0
+    }
+  },
+  "raw_rank_vs_reference": 0.0,
+  "scores_test_present": true,
+  "test_exit_code": "0"
+}

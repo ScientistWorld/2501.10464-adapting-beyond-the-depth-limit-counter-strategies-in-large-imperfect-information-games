@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_battleships.py", line 221, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_battleships.py", line 215, in main
+    scores = build_scores(artifacts, args.train_scores)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_battleships.py", line 180, in build_scores
+    experiment, method, metrics = load_artifact(artifact)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_battleships.py", line 149, in load_artifact
+    return experiment, method, load_tradeoff_artifact(data, path)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_battleships.py", line 118, in load_tradeoff_artifact
+    raise KeyError(f"{path} is missing p={p_key} required by the test split")
+KeyError: 'outputs/abd_battleships_tradeoff.json is missing p=0.10 required by the test split'
